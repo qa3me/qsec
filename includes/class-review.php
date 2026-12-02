@@ -102,7 +102,7 @@ final class Review {
 
 	public static function download(): void {
 		if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to export this report.', 'qsec-security' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to export this report.', 'qa3-site-security' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::EXPORT_ACTION );
 		$history = get_option( Scan_History::OPTION, array() );
@@ -115,11 +115,11 @@ final class Review {
 	public static function panel( ?array $report, string $page_url, string $nonce_action ): void {
 		?>
 		<section class="qa3-panel" id="qa3-site-review" aria-labelledby="qa3-site-review-title">
-			<h2 id="qa3-site-review-title"><?php esc_html_e( 'Security review and export', 'qsec-security' ); ?></h2>
-			<p><?php esc_html_e( 'Review update information already on this site and the two-factor status of administrators. The review runs when requested.', 'qsec-security' ); ?></p>
+			<h2 id="qa3-site-review-title"><?php esc_html_e( 'Security review and export', 'qa3-site-security' ); ?></h2>
+			<p><?php esc_html_e( 'Review update information already on this site and the two-factor status of administrators. The review runs when requested.', 'qa3-site-security' ); ?></p>
 			<form method="post" action="<?php echo esc_url( $page_url . '#qa3-site-review' ); ?>">
 				<?php wp_nonce_field( $nonce_action ); ?>
-				<?php submit_button( __( 'Run security review', 'qsec-security' ), 'secondary', 'qa3_site_review', false ); ?>
+				<?php submit_button( __( 'Run security review', 'qa3-site-security' ), 'secondary', 'qa3_site_review', false ); ?>
 			</form>
 			<?php if ( null !== $report ) : ?>
 				<?php self::findings( $report ); ?>
@@ -127,15 +127,15 @@ final class Review {
 			<form class="qa3-note" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( self::EXPORT_ACTION ); ?>
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::EXPORT_ACTION ); ?>">
-				<?php submit_button( __( 'Download summary JSON', 'qsec-security' ), 'secondary', 'submit', false ); ?>
-				<p><?php esc_html_e( 'The download contains counts and coverage. It excludes account names, site URLs, file paths and secrets.', 'qsec-security' ); ?></p>
+				<?php submit_button( __( 'Download summary JSON', 'qa3-site-security' ), 'secondary', 'submit', false ); ?>
+				<p><?php esc_html_e( 'The download contains counts and coverage. It excludes account names, site URLs, file paths and secrets.', 'qa3-site-security' ); ?></p>
 			</form>
 		</section>
 		<?php
 	}
 
 	private static function findings( array $report ): void {
-		$labels = array( 'core' => __( 'WordPress core', 'qsec-security' ), 'plugins' => __( 'Plugins', 'qsec-security' ), 'themes' => __( 'Themes', 'qsec-security' ) );
+		$labels = array( 'core' => __( 'WordPress core', 'qa3-site-security' ), 'plugins' => __( 'Plugins', 'qa3-site-security' ), 'themes' => __( 'Themes', 'qa3-site-security' ) );
 		?>
 		<ul class="qa3-checks" id="qa3-review-result">
 			<?php foreach ( $report['updates'] as $kind => $result ) : ?>
@@ -144,13 +144,13 @@ final class Review {
 					<span>
 						<?php
 						if ( 'unknown' === $result['state'] ) {
-							esc_html_e( 'No local update data', 'qsec-security' );
+							esc_html_e( 'No local update data', 'qa3-site-security' );
 						} else {
 							/* translators: %s: Number of available updates. */
-							echo esc_html( sprintf( __( '%s pending', 'qsec-security' ), number_format_i18n( $result['pending'] ) ) );
+							echo esc_html( sprintf( __( '%s pending', 'qa3-site-security' ), number_format_i18n( $result['pending'] ) ) );
 							if ( 'stale' === $result['state'] ) {
 								echo ' · ';
-								esc_html_e( 'Cached data is older than 24 hours', 'qsec-security' );
+								esc_html_e( 'Cached data is older than 24 hours', 'qa3-site-security' );
 							}
 						}
 						?>
@@ -158,36 +158,36 @@ final class Review {
 				</li>
 			<?php endforeach; ?>
 			<li>
-				<span><?php esc_html_e( 'Administrator two-factor enrollment', 'qsec-security' ); ?></span>
+				<span><?php esc_html_e( 'Administrator two-factor enrollment', 'qa3-site-security' ); ?></span>
 				<span>
 					<?php if ( null === $report['totp'] ) : ?>
-						<?php esc_html_e( 'Two-Factor is unavailable', 'qsec-security' ); ?>
+						<?php esc_html_e( 'Two-Factor is unavailable', 'qa3-site-security' ); ?>
 					<?php else : ?>
 						<?php
 						/* translators: 1: Administrators with a configured second factor. 2: Administrators checked. */
-						echo esc_html( sprintf( __( '%1$s of %2$s enrolled', 'qsec-security' ), number_format_i18n( $report['totp']['enrolled'] ), number_format_i18n( $report['totp']['checked'] ) ) );
+						echo esc_html( sprintf( __( '%1$s of %2$s enrolled', 'qa3-site-security' ), number_format_i18n( $report['totp']['enrolled'] ), number_format_i18n( $report['totp']['checked'] ) ) );
 						if ( $report['totp']['partial'] ) {
 							echo ' · ';
-							esc_html_e( 'Limited to the first 50 administrators', 'qsec-security' );
+							esc_html_e( 'Limited to the first 50 administrators', 'qa3-site-security' );
 						}
 						?>
 					<?php endif; ?>
 				</span>
 			</li>
 			<li>
-				<span><?php esc_html_e( 'Public registration', 'qsec-security' ); ?></span>
+				<span><?php esc_html_e( 'Public registration', 'qa3-site-security' ); ?></span>
 				<span><?php
 					$registration = $report['registration'];
 					$state = match ( $registration['state'] ) {
-						'closed' => __( 'Closed in WordPress', 'qsec-security' ),
-						'open'   => __( 'Open in WordPress', 'qsec-security' ),
-						'review' => __( 'Review access: the default role has additional privileges', 'qsec-security' ),
-						default  => __( 'Open, but the default role is unknown', 'qsec-security' ),
+						'closed' => __( 'Closed in WordPress', 'qa3-site-security' ),
+						'open'   => __( 'Open in WordPress', 'qa3-site-security' ),
+						'review' => __( 'Review access: the default role has additional privileges', 'qa3-site-security' ),
+						default  => __( 'Open, but the default role is unknown', 'qa3-site-security' ),
 					};
 					echo esc_html( $state );
 					if ( '' !== $registration['role'] && 'closed' !== $registration['state'] ) {
 						/* translators: %s: Default WordPress role identifier. */
-						echo ' · ' . esc_html( sprintf( __( 'Default role: %s', 'qsec-security' ), $registration['role'] ) );
+						echo ' · ' . esc_html( sprintf( __( 'Default role: %s', 'qa3-site-security' ), $registration['role'] ) );
 					}
 				?></span>
 			</li>

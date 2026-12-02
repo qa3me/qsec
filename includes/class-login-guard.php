@@ -56,7 +56,7 @@ final class Login_Guard {
 		$now = time();
 		$state = '' !== $key ? Login_Attempts::read( get_option( self::STATE ), $now ) : array();
 		if ( '' !== $key && Login_Attempts::blocked( $state, $key, $now ) ) {
-			$error = new \WP_Error( self::LIMITED, __( 'Too many sign-in attempts. Wait a minute and try again.', 'qsec-security' ) );
+			$error = new \WP_Error( self::LIMITED, __( 'Too many sign-in attempts. Wait a minute and try again.', 'qa3-site-security' ) );
 			// Core checks this before hashing a known account password. The final filter also covers unknown accounts.
 			add_filter( 'wp_authenticate_user', static fn (): \WP_Error => $error, PHP_INT_MAX );
 			add_filter( 'authenticate', static fn (): \WP_Error => $error, PHP_INT_MAX );
@@ -139,7 +139,7 @@ final class Login_Guard {
 
 	public static function clear(): void {
 		if ( ! self::is_post() || ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to clear login reports.', 'qsec-security' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to clear login reports.', 'qa3-site-security' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::CLEAR_ACTION );
 		delete_option( self::STATE );
@@ -152,23 +152,23 @@ final class Login_Guard {
 		$state = Login_Attempts::read( get_option( self::STATE ), $now );
 		?>
 		<section class="qa3-panel" id="qsec-login-guard" aria-labelledby="qsec-login-guard-title">
-			<h2 id="qsec-login-guard-title"><?php esc_html_e( 'Login attempts', 'qsec-security' ); ?></h2>
-			<p><?php esc_html_e( 'Reports show daily totals for the last seven UTC days. They contain no usernames, addresses or passwords.', 'qsec-security' ); ?></p>
+			<h2 id="qsec-login-guard-title"><?php esc_html_e( 'Login attempts', 'qa3-site-security' ); ?></h2>
+			<p><?php esc_html_e( 'Reports show daily totals for the last seven UTC days. They contain no usernames, addresses or passwords.', 'qa3-site-security' ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
 				<?php settings_fields( self::SETTINGS_GROUP ); ?>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[report]" value="1" <?php checked( $options['report'] ); ?>> <?php esc_html_e( 'Record failed sign-ins locally', 'qsec-security' ); ?></label></p>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[limit]" value="1" <?php checked( $options['limit'] ); ?>> <?php esc_html_e( 'Limit repeated password attempts', 'qsec-security' ); ?></label></p>
-				<p><?php esc_html_e( 'Five failures in five minutes pause the same login name and source for one minute. Retries do not extend the wait. Password recovery and existing sessions remain available.', 'qsec-security' ); ?></p>
-				<?php submit_button( __( 'Save login protection', 'qsec-security' ), 'secondary', 'submit', false ); ?>
+				<p><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[report]" value="1" <?php checked( $options['report'] ); ?>> <?php esc_html_e( 'Record failed sign-ins locally', 'qa3-site-security' ); ?></label></p>
+				<p><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[limit]" value="1" <?php checked( $options['limit'] ); ?>> <?php esc_html_e( 'Limit repeated password attempts', 'qa3-site-security' ); ?></label></p>
+				<p><?php esc_html_e( 'Five failures in five minutes pause the same login name and source for one minute. Retries do not extend the wait. Password recovery and existing sessions remain available.', 'qa3-site-security' ); ?></p>
+				<?php submit_button( __( 'Save login protection', 'qa3-site-security' ), 'secondary', 'submit', false ); ?>
 			</form>
 			<?php if ( $state['days'] ) : ?>
 				<table class="widefat striped qa3-data-table" id="qsec-login-report">
-					<caption class="screen-reader-text"><?php esc_html_e( 'Failed sign-in report', 'qsec-security' ); ?></caption>
+					<caption class="screen-reader-text"><?php esc_html_e( 'Failed sign-in report', 'qa3-site-security' ); ?></caption>
 					<thead><tr>
-						<th scope="col"><?php esc_html_e( 'Date (UTC)', 'qsec-security' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Password failures', 'qsec-security' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Second-factor failures', 'qsec-security' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Limited requests', 'qsec-security' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Date (UTC)', 'qa3-site-security' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Password failures', 'qa3-site-security' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Second-factor failures', 'qa3-site-security' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Limited requests', 'qa3-site-security' ); ?></th>
 					</tr></thead>
 					<tbody>
 					<?php foreach ( array_reverse( $state['days'], true ) as $day => $counts ) : ?>
@@ -182,13 +182,13 @@ final class Login_Guard {
 					</tbody>
 				</table>
 			<?php else : ?>
-				<p class="qa3-note"><?php esc_html_e( 'No recorded attempts in this period.', 'qsec-security' ); ?></p>
+				<p class="qa3-note"><?php esc_html_e( 'No recorded attempts in this period.', 'qa3-site-security' ); ?></p>
 			<?php endif; ?>
 			<?php if ( $state['days'] || $state['pairs'] ) : ?>
 				<form class="qa3-note" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( self::CLEAR_ACTION ); ?>">
 					<?php wp_nonce_field( self::CLEAR_ACTION ); ?>
-					<?php submit_button( __( 'Clear reports and temporary limits', 'qsec-security' ), 'secondary', 'submit', false ); ?>
+					<?php submit_button( __( 'Clear reports and temporary limits', 'qa3-site-security' ), 'secondary', 'submit', false ); ?>
 				</form>
 			<?php endif; ?>
 		</section>

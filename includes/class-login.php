@@ -135,6 +135,6 @@ final class Login {
 
 	public static function credit(): void {
 		/* translators: %s: Copyright year. */
-		printf( '<p class="qsec-login-credit">%s</p>', esc_html( sprintf( __( '© %s Behzad Qasemi · Qsec', 'qsec-security' ), Locale::date( 'year', time() ) ) ) );
+		printf( '<p class="qsec-login-credit">%s</p>', esc_html( sprintf( __( '© %s Behzad Qasemi · Qsec', 'qa3-site-security' ), Locale::date( 'year', time() ) ) ) );
 	}
 }

@@ -67,10 +67,10 @@ final class Hardening {
 		$options = self::settings();
 		$caps = map_meta_cap( 'edit_plugins', get_current_user_id() );
 		return array(
-			array( 'label' => __( 'Public URL uses HTTPS', 'qsec-security' ), 'status' => $https ? 'good' : ( $local ? 'info' : 'review' ) ),
-			array( 'label' => __( 'WordPress debug display is off', 'qsec-security' ), 'status' => $debug ? 'review' : 'good' ),
-			array( 'label' => __( 'Dashboard file editor is restricted for this administrator', 'qsec-security' ), 'status' => in_array( 'do_not_allow', $caps, true ) ? 'good' : 'review' ),
-			array( 'label' => __( 'Qsec blocks XML-RPC pingback methods', 'qsec-security' ), 'status' => ! in_recovery() && true === ( $options['pingbacks'] ?? false ) ? 'good' : 'info' ),
+			array( 'label' => __( 'Public URL uses HTTPS', 'qa3-site-security' ), 'status' => $https ? 'good' : ( $local ? 'info' : 'review' ) ),
+			array( 'label' => __( 'WordPress debug display is off', 'qa3-site-security' ), 'status' => $debug ? 'review' : 'good' ),
+			array( 'label' => __( 'Dashboard file editor is restricted for this administrator', 'qa3-site-security' ), 'status' => in_array( 'do_not_allow', $caps, true ) ? 'good' : 'review' ),
+			array( 'label' => __( 'Qsec blocks XML-RPC pingback methods', 'qa3-site-security' ), 'status' => ! in_recovery() && true === ( $options['pingbacks'] ?? false ) ? 'good' : 'info' ),
 		);
 	}
 }

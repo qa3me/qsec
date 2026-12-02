@@ -44,7 +44,7 @@ final class Preview {
 			$bar->add_node(
 				array(
 					'id'    => 'qa3-csp-preview',
-					'title' => esc_html__( 'Qsec CSP preview', 'qsec-security' ),
+					'title' => esc_html__( 'Qsec CSP preview', 'qa3-site-security' ),
 					'href'  => self::url( $url ),
 				)
 			);
@@ -53,9 +53,12 @@ final class Preview {
 
 	private static function start( string $plugin_file ): void {
 		$method = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) );
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Validate the exact nonce format before checking it with WordPress.
-		$nonce  = $_GET[ self::QUERY ] ?? '';
-		if ( 'GET' !== $method || ! is_string( $nonce ) || ! preg_match( '/^[a-zA-Z0-9]{10}$/D', $nonce ) ) {
+		if ( 'GET' !== $method || ! isset( $_GET[ self::QUERY ] ) || ! is_string( $_GET[ self::QUERY ] ) ) {
+			return;
+		}
+		$nonce = sanitize_text_field( wp_unslash( $_GET[ self::QUERY ] ) );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Compare with the original value to reject any modified token.
+		if ( $_GET[ self::QUERY ] !== $nonce || ! preg_match( '/^[a-zA-Z0-9]{10}$/D', $nonce ) ) {
 			return;
 		}
 		$manager = current_user_can( 'manage_options' );
@@ -94,25 +97,25 @@ final class Preview {
 			static function () use ( $preview_sent ): void {
 				?>
 				<details id="qa3-csp-preview-panel" open>
-					<summary><?php esc_html_e( 'Qsec Content Security Policy preview', 'qsec-security' ); ?></summary>
+					<summary><?php esc_html_e( 'Qsec Content Security Policy preview', 'qa3-site-security' ); ?></summary>
 					<p><?php echo esc_html( $preview_sent
-						? __( 'A report-only starter policy is active for this request. Review browser developer tools for violations.', 'qsec-security' )
-						: __( 'An existing report-only policy was detected. It remains in place.', 'qsec-security' ) ); ?></p>
-					<p><?php esc_html_e( 'This draft reflects resources observed in one page load. Inline code, late requests and other pages require separate review. Refresh the draft after interacting with the page.', 'qsec-security' ); ?></p>
-					<p><label for="qa3-csp-draft"><?php esc_html_e( 'Draft policy', 'qsec-security' ); ?></label></p>
+						? __( 'A report-only starter policy is active for this request. Review browser developer tools for violations.', 'qa3-site-security' )
+						: __( 'An existing report-only policy was detected. It remains in place.', 'qa3-site-security' ) ); ?></p>
+					<p><?php esc_html_e( 'This draft reflects resources observed in one page load. Inline code, late requests and other pages require separate review. Refresh the draft after interacting with the page.', 'qa3-site-security' ); ?></p>
+					<p><label for="qa3-csp-draft"><?php esc_html_e( 'Draft policy', 'qa3-site-security' ); ?></label></p>
 					<textarea id="qa3-csp-draft" rows="7" cols="50" readonly></textarea>
 					<p>
-						<button id="qa3-csp-refresh" type="button"><?php esc_html_e( 'Refresh draft', 'qsec-security' ); ?></button>
-						<span role="status"><?php esc_html_e( 'Observations requiring manual review:', 'qsec-security' ); ?> <span id="qa3-csp-omitted">—</span></span>
+						<button id="qa3-csp-refresh" type="button"><?php esc_html_e( 'Refresh draft', 'qa3-site-security' ); ?></button>
+						<span role="status"><?php esc_html_e( 'Observations requiring manual review:', 'qa3-site-security' ); ?> <span id="qa3-csp-omitted">—</span></span>
 					</p>
 					<p>
 						<button id="qa3-csp-audit" type="button"
-							data-loading="<?php echo esc_attr__( 'Reading response headers…', 'qsec-security' ); ?>"
-							data-error="<?php echo esc_attr__( 'The header probe failed. Inspect the page response in the browser’s Network tab.', 'qsec-security' ); ?>">
-							<?php esc_html_e( 'Inspect existing security headers', 'qsec-security' ); ?>
+							data-loading="<?php echo esc_attr__( 'Reading response headers…', 'qa3-site-security' ); ?>"
+							data-error="<?php echo esc_attr__( 'The header probe failed. Inspect the page response in the browser’s Network tab.', 'qa3-site-security' ); ?>">
+							<?php esc_html_e( 'Inspect existing security headers', 'qa3-site-security' ); ?>
 						</button>
 					</p>
-					<p><?php esc_html_e( 'The probe reads a HEAD response from this page. Your host may send different headers for GET requests.', 'qsec-security' ); ?></p>
+					<p><?php esc_html_e( 'The probe reads a HEAD response from this page. Your host may send different headers for GET requests.', 'qa3-site-security' ); ?></p>
 					<pre id="qa3-csp-audit-result" aria-live="polite"></pre>
 				</details>
 				<?php

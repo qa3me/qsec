@@ -31,6 +31,8 @@ check_firewall( '' === Firewall_Rules::match( '/wp-json/example/.env', array( '/
 check_firewall( '' === Firewall_Rules::match( '/.well-known/site-verification', array( '/' ) ) && '' === Firewall_Rules::match( '/wp-login.php', array( '/' ) ), 'normal verification and login locations pass' );
 check_firewall( '' === Firewall_Rules::path( 'GET', '/' . str_repeat( 'x', 2048 ) ) && '' === Firewall_Rules::path( 'GET', '/' ), 'oversized paths and paths without rule candidates skip early' );
 check_firewall( '/.env' === Firewall_Rules::path( 'GET', '/.env?' . str_repeat( 'x', 4000 ) ), 'path limits apply to the path alone' );
+check_firewall( '' === Firewall_Rules::path( 'GET', '/docs/photo%ZZ.png' ), 'rejects malformed encoding in a request path' );
+check_firewall( '/فارسی/photo.png' === Firewall_Rules::path( 'GET', '/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C/photo.png?term=%ZZ' ), 'retains encoded Persian paths and ignores the query during validation' );
 
 $now = 1795780800;
 $report = Firewall_Rules::record( false, 'repository', 'report', $now );

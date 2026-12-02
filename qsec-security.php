@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name: Qsec Security
- * Plugin URI: https://qsec.qa3.me/
+ * Plugin Name: QA3
+ * Plugin URI: https://qsec.qa3.me
  * Description: Local security dashboard, file integrity, header preview and WordPress hardening.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.6
  * Requires PHP: 8.3
  * Author: Behzad Qasemi (QA3)
  * Author URI: https://qa3.me/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: qsec-security
+ * Text Domain: qa3-site-security
  * Domain Path: /languages
  *
  * @package QA3WPSecurity
@@ -23,19 +23,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION = '1.0.1';
+// A new directory installation shares its settings with the previous ZIP.
+if ( 'qa3-site-security/qa3-site-security.php' === plugin_basename( __FILE__ ) &&
+	( in_array( 'qsec-security/qsec-security.php', (array) get_option( 'active_plugins', array() ), true ) ||
+	( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )['qsec-security/qsec-security.php'] ) ) ) ) {
+	register_activation_hook( __FILE__, static function (): void {
+		wp_die( esc_html__( 'Deactivate the previous Qsec Security installation before activating QA3. Your settings will be preserved.', 'qa3-site-security' ), '', array( 'back_link' => true ) );
+	} );
+	return;
+}
+
+const VERSION = '1.0.2';
 const OPTION = 'qa3_wp_security_login';
 const PROJECT_URL = 'https://github.com/qa3me/qsec';
 
-function in_recovery(): bool {
-	return defined( 'QA3_SECURITY_RECOVERY_MODE' ) && true === QA3_SECURITY_RECOVERY_MODE;
+if ( ! function_exists( __NAMESPACE__ . '\\in_recovery' ) ) {
+	function in_recovery(): bool {
+		return defined( 'QA3_SECURITY_RECOVERY_MODE' ) && true === QA3_SECURITY_RECOVERY_MODE;
+	}
 }
 
 add_action(
 	'init',
 	static function (): void {
 		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Private installs use the bundled locale, before a WordPress.org language pack exists.
-		load_plugin_textdomain( 'qsec-security', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'qa3-site-security', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	},
 	0
 );

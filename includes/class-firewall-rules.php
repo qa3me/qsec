@@ -22,7 +22,11 @@ final class Firewall_Rules {
 		if ( $length > 2048 ) {
 			return '';
 		}
-		$path = rawurldecode( substr( $target, 0, $length ) );
+		$encoded_path = substr( $target, 0, $length );
+		if ( preg_match( '/[\x00-\x20\x7f]|%(?![0-9a-f]{2})/i', $encoded_path ) ) {
+			return '';
+		}
+		$path = rawurldecode( $encoded_path );
 		return str_contains( $path, '.' ) && ! preg_match( '/[\x00-\x1f\x7f]/', $path ) ? $path : '';
 	}
 

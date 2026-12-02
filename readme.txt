@@ -1,9 +1,9 @@
-=== Qsec Security ===
+=== QA3 ===
 Tags: security, firewall, login security, file integrity, csp
 Requires at least: 6.6
 Requires PHP: 8.3
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,9 +11,9 @@ Local security for WordPress with a report-first firewall, login controls, CSP p
 
 == Description ==
 
-Qsec Security gives site administrators a local dashboard for reviewing WordPress security controls, checking files, and testing changes before enforcing them. Open **Settings > Qsec** to see configuration checks and scan history.
+QA3 gives site administrators a local dashboard for reviewing WordPress security controls, checking files, and testing changes before enforcing them. Open **Settings > Qsec** to see configuration checks and scan history.
 
-[Qsec Security website and setup guide](https://qsec.qa3.me/)
+[Project website and setup guide](https://qsec.qa3.me)
 
 * **Report-first firewall.** See daily matches for selected configuration and version-control paths on public GET and HEAD requests that reach WordPress. Choose report only, block and report, or off.
 * **Native login protection.** Enable a one-minute cooldown for repeated failed password attempts from the same source and login name. Turn on aggregate login reports separately. Choose a dark, light, or device-matched style for the native login screen. The optional author credit is off by default.
@@ -30,11 +30,11 @@ For a core comparison, an administrator can open the [WordPress.org checksum ser
 
 = Copyright and licenses =
 
-Qsec Security is copyright © 2026 Behzad Qasemi (QA3). The plugin is distributed under GPL-2.0-or-later. The included Michroma font retains its SIL Open Font License, included in `assets/michroma-ofl.txt`.
+QA3 is copyright © 2026 Behzad Qasemi (QA3). The plugin is distributed under GPL-2.0-or-later. The included Michroma font retains its SIL Open Font License, included in `assets/michroma-ofl.txt`.
 
 == Installation ==
 
-1. Install and activate Qsec Security on a single-site WordPress installation.
+1. Install and activate QA3 on a single-site WordPress installation. If the previous Qsec Security ZIP is active, deactivate it first to retain its settings. Deleting the old copy can remove its stored settings.
 2. Open **Settings > Qsec**. Check the firewall report before deciding whether to enable blocking.
 3. Choose any optional login, inspection, or hardening controls you want to use.
 
@@ -65,6 +65,10 @@ The administrator preview sends a report-only header. Each draft depends on the 
 5. The Persian dashboard with a right-to-left layout and Jalali dates.
 
 == Changelog ==
+
+= 1.0.2 =
+* Use QA3 as the plugin name. The dashboard is labeled Qsec.
+* Validate encoded firewall paths and sanitize CSP preview tokens before WordPress nonce verification.
 
 = 1.0.1 =
 * Use the public Qsec website as the plugin homepage. The dashboard links to the GitHub repository.

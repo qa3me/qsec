@@ -12,20 +12,20 @@ final class Dashboard {
 		?>
 		<header class="qa3-hero">
 			<div>
-				<div class="qa3-brand"><?php esc_html_e( 'Qsec', 'qsec-security' ); ?> <span>QA3</span></div>
-				<h1><?php esc_html_e( 'Site security', 'qsec-security' ); ?></h1>
-				<p><?php esc_html_e( 'Review security headers, inspect files and manage WordPress safeguards from this site.', 'qsec-security' ); ?></p>
+				<div class="qa3-brand"><?php esc_html_e( 'Qsec', 'qa3-site-security' ); ?> <span>QA3</span></div>
+				<h1><?php esc_html_e( 'Site security', 'qa3-site-security' ); ?></h1>
+				<p><?php esc_html_e( 'Review security headers, inspect files and manage WordPress safeguards from this site.', 'qa3-site-security' ); ?></p>
 			</div>
-			<span class="qa3-mode"><?php echo esc_html( in_recovery() ? __( 'Recovery mode', 'qsec-security' ) : __( 'Local processing', 'qsec-security' ) ); ?></span>
+			<span class="qa3-mode"><?php echo esc_html( in_recovery() ? __( 'Recovery mode', 'qa3-site-security' ) : __( 'Local processing', 'qa3-site-security' ) ); ?></span>
 		</header>
-		<div class="qa3-metrics" aria-label="<?php esc_attr_e( 'Security overview', 'qsec-security' ); ?>">
+		<div class="qa3-metrics" aria-label="<?php esc_attr_e( 'Security overview', 'qa3-site-security' ); ?>">
 			<?php
-			self::metric( __( 'Checks passed', 'qsec-security' ), number_format_i18n( $statuses['good'] ?? 0 ), __( 'Based on current WordPress settings', 'qsec-security' ), 'good' );
-			self::metric( __( 'Needs review', 'qsec-security' ), number_format_i18n( $statuses['review'] ?? 0 ), __( 'See recommendations below', 'qsec-security' ), 'review' );
+			self::metric( __( 'Checks passed', 'qa3-site-security' ), number_format_i18n( $statuses['good'] ?? 0 ), __( 'Based on current WordPress settings', 'qa3-site-security' ), 'good' );
+			self::metric( __( 'Needs review', 'qa3-site-security' ), number_format_i18n( $statuses['review'] ?? 0 ), __( 'See recommendations below', 'qa3-site-security' ), 'review' );
 			self::metric(
-				__( 'Latest file scan', 'qsec-security' ),
+				__( 'Latest file scan', 'qa3-site-security' ),
 			null === $latest ? '—' : Locale::date( 'short', $latest ),
-				null === $latest ? __( 'Run a scan to start your history', 'qsec-security' ) : wp_date( get_option( 'time_format' ), $latest ),
+				null === $latest ? __( 'Run a scan to start your history', 'qa3-site-security' ) : wp_date( get_option( 'time_format' ), $latest ),
 				'info'
 			);
 			?>
@@ -33,7 +33,7 @@ final class Dashboard {
 		<div class="qa3-overview">
 			<?php self::chart( Scan_History::days( $history, $now, wp_timezone() ) ); ?>
 			<section class="qa3-panel" aria-labelledby="qa3-checklist-title">
-				<h2 id="qa3-checklist-title"><?php esc_html_e( 'Configuration checks', 'qsec-security' ); ?></h2>
+				<h2 id="qa3-checklist-title"><?php esc_html_e( 'Configuration checks', 'qa3-site-security' ); ?></h2>
 				<?php self::check_chart( $statuses, count( $checks ) ); ?>
 				<ul class="qa3-checks">
 					<?php foreach ( $checks as $check ) : ?>
@@ -43,7 +43,7 @@ final class Dashboard {
 						</li>
 					<?php endforeach; ?>
 				</ul>
-				<a href="#qa3-hardening"><?php esc_html_e( 'Review hardening controls', 'qsec-security' ); ?></a>
+				<a href="#qa3-hardening"><?php esc_html_e( 'Review hardening controls', 'qa3-site-security' ); ?></a>
 			</section>
 		</div>
 		<?php
@@ -61,9 +61,9 @@ final class Dashboard {
 
 	private static function status( string $status ): string {
 		return match ( $status ) {
-			'good' => __( 'Passed', 'qsec-security' ),
-			'review' => __( 'Review', 'qsec-security' ),
-			default => __( 'Info', 'qsec-security' ),
+			'good' => __( 'Passed', 'qa3-site-security' ),
+			'review' => __( 'Review', 'qa3-site-security' ),
+			default => __( 'Info', 'qa3-site-security' ),
 		};
 	}
 
@@ -75,7 +75,7 @@ final class Dashboard {
 		?>
 		<div class="qa3-check-graphic">
 			<svg class="qa3-check-ring" viewBox="0 0 100 100" role="img" aria-labelledby="qa3-check-ring-title">
-				<title id="qa3-check-ring-title"><?php esc_html_e( 'Breakdown of configuration checks by status', 'qsec-security' ); ?></title>
+				<title id="qa3-check-ring-title"><?php esc_html_e( 'Breakdown of configuration checks by status', 'qa3-site-security' ); ?></title>
 				<circle cx="50" cy="50" r="39" class="qa3-ring-track"/>
 				<?php foreach ( array( 'good', 'review', 'info' ) as $status ) : ?>
 					<?php
@@ -112,14 +112,14 @@ final class Dashboard {
 		$tick = (int) max( 1, ceil( $peak / 4 ) );
 		?>
 		<section class="qa3-panel qa3-chart" aria-labelledby="qa3-chart-title">
-			<h2 id="qa3-chart-title"><?php esc_html_e( 'File findings', 'qsec-security' ); ?></h2>
-			<p><?php esc_html_e( 'Latest scan of each type per day, over the past seven days.', 'qsec-security' ); ?></p>
+			<h2 id="qa3-chart-title"><?php esc_html_e( 'File findings', 'qa3-site-security' ); ?></h2>
+			<p><?php esc_html_e( 'Latest scan of each type per day, over the past seven days.', 'qa3-site-security' ); ?></p>
 			<?php if ( ! $has_scans ) : ?>
-				<p class="qa3-empty"><?php esc_html_e( 'No scans yet. Run a file scan to start tracking findings.', 'qsec-security' ); ?></p>
+				<p class="qa3-empty"><?php esc_html_e( 'No scans yet. Run a file scan to start tracking findings.', 'qa3-site-security' ); ?></p>
 			<?php endif; ?>
 			<svg class="qa3-trend" viewBox="0 0 600 194" role="img" aria-labelledby="qa3-trend-name qa3-trend-desc" direction="ltr">
-				<title id="qa3-trend-name"><?php esc_html_e( 'Seven-day file findings bar chart', 'qsec-security' ); ?></title>
-				<desc id="qa3-trend-desc"><?php esc_html_e( 'Uploads, core and malware are separate series. A short line marks zero findings, and a gap means no scan. Details are listed in the data table.', 'qsec-security' ); ?></desc>
+				<title id="qa3-trend-name"><?php esc_html_e( 'Seven-day file findings bar chart', 'qa3-site-security' ); ?></title>
+				<desc id="qa3-trend-desc"><?php esc_html_e( 'Uploads, core and malware are separate series. A short line marks zero findings, and a gap means no scan. Details are listed in the data table.', 'qa3-site-security' ); ?></desc>
 				<?php for ( $line = 0; $line <= 4; ++$line ) : ?>
 					<?php $y = 150 - $line * 32; ?>
 					<line x1="47" x2="590" y1="<?php echo (int) $y; ?>" y2="<?php echo (int) $y; ?>" class="qa3-grid-line"/>
@@ -141,16 +141,16 @@ final class Dashboard {
 				<?php endforeach; ?>
 			</svg>
 			<ul class="qa3-legend">
-				<li><span class="qa3-key qa3-key--uploads" aria-hidden="true"></span><?php esc_html_e( 'Uploads', 'qsec-security' ); ?></li>
-				<li><span class="qa3-key qa3-key--core" aria-hidden="true"></span><?php esc_html_e( 'Core files', 'qsec-security' ); ?></li>
-				<li><span class="qa3-key qa3-key--malware" aria-hidden="true"></span><?php esc_html_e( 'Malware indicators', 'qsec-security' ); ?></li>
-				<li><?php esc_html_e( 'Hollow bar = partial coverage', 'qsec-security' ); ?></li>
+				<li><span class="qa3-key qa3-key--uploads" aria-hidden="true"></span><?php esc_html_e( 'Uploads', 'qa3-site-security' ); ?></li>
+				<li><span class="qa3-key qa3-key--core" aria-hidden="true"></span><?php esc_html_e( 'Core files', 'qa3-site-security' ); ?></li>
+				<li><span class="qa3-key qa3-key--malware" aria-hidden="true"></span><?php esc_html_e( 'Malware indicators', 'qa3-site-security' ); ?></li>
+				<li><?php esc_html_e( 'Hollow bar = partial coverage', 'qa3-site-security' ); ?></li>
 			</ul>
 			<?php if ( $has_scans ) : ?>
 				<details class="qa3-chart-data">
-					<summary><?php esc_html_e( 'View chart data', 'qsec-security' ); ?></summary>
+					<summary><?php esc_html_e( 'View chart data', 'qa3-site-security' ); ?></summary>
 					<table>
-						<thead><tr><th scope="col"><?php esc_html_e( 'Date', 'qsec-security' ); ?></th><th scope="col"><?php esc_html_e( 'Uploads', 'qsec-security' ); ?></th><th scope="col"><?php esc_html_e( 'Core files', 'qsec-security' ); ?></th><th scope="col"><?php esc_html_e( 'Malware', 'qsec-security' ); ?></th></tr></thead>
+						<thead><tr><th scope="col"><?php esc_html_e( 'Date', 'qa3-site-security' ); ?></th><th scope="col"><?php esc_html_e( 'Uploads', 'qa3-site-security' ); ?></th><th scope="col"><?php esc_html_e( 'Core files', 'qa3-site-security' ); ?></th><th scope="col"><?php esc_html_e( 'Malware', 'qa3-site-security' ); ?></th></tr></thead>
 						<tbody>
 							<?php foreach ( $days as $day ) : ?>
 								<tr>
@@ -170,10 +170,10 @@ final class Dashboard {
 
 	private static function chart_cell( ?array $entry ): string {
 		if ( null === $entry ) {
-			return __( 'No scan', 'qsec-security' );
+			return __( 'No scan', 'qa3-site-security' );
 		}
 		$number = number_format_i18n( $entry['issues'] );
 		/* translators: %s: Number of findings in a partial scan. */
-		return $entry['complete'] ? $number : sprintf( __( '%s (partial)', 'qsec-security' ), $number );
+		return $entry['complete'] ? $number : sprintf( __( '%s (partial)', 'qa3-site-security' ), $number );
 	}
 }
