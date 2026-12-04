@@ -8,6 +8,7 @@
     <a href="https://github.com/qa3me/qsec/releases/latest"><strong>Download the installer</strong></a>
     · <a href="https://qsec.qa3.me">Project website</a>
     · <a href="https://qsec.qa3.me/en/guide/index.html">Setup guide</a>
+    · <a href="https://doi.org/10.5281/zenodo.24810016">Zenodo DOI</a>
   </p>
 </div>
 
