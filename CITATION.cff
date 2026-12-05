@@ -6,9 +6,11 @@ authors:
   - family-names: "Qasemi"
     given-names: "Behzad"
     orcid: "https://orcid.org/0009-0007-8832-1691"
-version: "1.0.0"
-date-released: "2026-11-27"
-doi: "10.5281/zenodo.24810017"
+version: "1.5.1"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24810016"
+    description: "Project DOI, covering all archived versions."
 license: "GPL-2.0-or-later"
 repository-code: "https://github.com/qa3me/qsec"
-url: "https://doi.org/10.5281/zenodo.24810017"
+url: "https://qsec.qa3.me"

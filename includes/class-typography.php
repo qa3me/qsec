@@ -6,46 +6,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Typography {
-	private const DIRECTORY = 'nivarban-local-fonts';
-	private const TITLE = 'farhang-dot1-bold.woff2';
-	private const BODY = 'tahrir-regular.woff2';
+	private const PERSIAN_FONT = 'assets/vazirmatn-variable.woff2';
 
 	public static function dashboard( string $plugin_file ): void {
 		if ( ! Locale::persian() ) {
 			return;
 		}
-		self::face( 'qa3-dashboard', 'Qsec Farhang', 700, self::farhang( $plugin_file ), admin_url() );
-		self::face( 'qa3-dashboard', 'Qsec Tahrir', 400, self::legacy_font( self::BODY ), admin_url() );
+		self::face( 'qa3-dashboard', 'Qsec Vazirmatn', '100 900', plugins_url( self::PERSIAN_FONT, $plugin_file ), admin_url() );
 	}
 
 	public static function login( string $plugin_file ): void {
+		$page_url     = wp_login_url();
+		$has_michroma = self::face( 'qa3-login', 'Qsec Michroma', '400', plugins_url( 'assets/michroma-latin.woff2', $plugin_file ), $page_url );
+		if ( $has_michroma ) {
+			wp_add_inline_style( 'qa3-login', '.login.qsec-login--preset .qsec-login-credit:lang(en){font-family:"Qsec Michroma",system-ui,sans-serif;font-weight:400}' );
+		}
+
 		if ( Locale::persian() ) {
-			$family = 'Qsec Farhang';
-			$weight = 700;
-			$url    = self::farhang( $plugin_file );
-		} elseif ( preg_match( '/^en(?:[_-]|$)/i', determine_locale() ) ) {
-			$family = 'Qsec Michroma';
-			$weight = 400;
-			$url    = plugins_url( 'assets/michroma-latin.woff2', $plugin_file );
-		} else {
-			return;
-		}
-		if ( self::face( 'qa3-login', $family, $weight, $url, wp_login_url() ) ) {
-			wp_add_inline_style( 'qa3-login', '.login.qsec-login--preset .wp-login-logo a{font-family:"' . $family . '",Tahoma,system-ui,sans-serif;font-weight:' . $weight . '}' );
+			if ( self::face( 'qa3-login', 'Qsec Vazirmatn', '100 900', plugins_url( self::PERSIAN_FONT, $plugin_file ), $page_url ) ) {
+				wp_add_inline_style( 'qa3-login', '.login.qsec-login--preset{font-family:"Qsec Vazirmatn",Tahoma,system-ui,sans-serif}' );
+			}
+		} elseif ( $has_michroma && Locale::english() ) {
+			wp_add_inline_style( 'qa3-login', '.login.qsec-login--preset .qsec-login-title{font-family:"Qsec Michroma",system-ui,sans-serif;font-weight:400}' );
 		}
 	}
 
-	private static function farhang( string $plugin_file ): string {
-		$file = 'assets/' . self::TITLE;
-		return is_file( dirname( $plugin_file ) . '/' . $file ) ? plugins_url( $file, $plugin_file ) : self::legacy_font( self::TITLE );
-	}
-
-	private static function legacy_font( string $font ): string {
-		$file = self::DIRECTORY . '/' . $font;
-		return defined( 'NIVARBAN_LOCAL_FONTS' ) && true === NIVARBAN_LOCAL_FONTS && is_file( WP_CONTENT_DIR . '/' . $file ) ? content_url( $file ) : '';
-	}
-
-	private static function face( string $handle, string $family, int $weight, string $url, string $page_url ): bool {
+	private static function face( string $handle, string $family, string $weight, string $url, string $page_url ): bool {
 		if ( '' === self::origin( $url ) || self::origin( $url ) !== self::origin( $page_url ) ) {
 			return false;
 		}

@@ -1,0 +1,46 @@
+.qsec-firewall-activity {
+	--qsec-firewall-reported: var(--qa3-teal, #14756a);
+	--qsec-firewall-blocked: var(--qa3-gold, #946017);
+}
+
+.qsec-firewall-activity h3 { margin-block-start: 0; }
+
+.qsec-firewall-activity .qsec-firewall-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-block: 8px 2px;
+}
+
+.qsec-firewall-svg text {
+	fill: var(--qa3-muted, #4b646d);
+	font-size: 13px;
+}
+
+.qsec-firewall-reported { fill: var(--qsec-firewall-reported); }
+
+.qsec-firewall-blocked {
+	fill: none;
+	stroke: var(--qsec-firewall-blocked);
+	stroke-width: 1.5;
+}
+
+.qsec-firewall-key {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+
+.qsec-firewall-key--reported { background: var(--qsec-firewall-reported); }
+.qsec-firewall-key--blocked { border: 1.5px solid var(--qsec-firewall-blocked); }
+
+.qsec-firewall-activity [hidden] { display: none; }
+
+@media (forced-colors: active) {
+	.qsec-firewall-svg text { fill: CanvasText; }
+	.qsec-firewall-reported { fill: CanvasText; }
+	.qsec-firewall-blocked { stroke: CanvasText; }
+	.qsec-firewall-key--reported { background: CanvasText; }
+	.qsec-firewall-key--blocked { border-color: CanvasText; }
+	.qsec-firewall-key { forced-color-adjust: none; }
+}

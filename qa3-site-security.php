@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: QA3
+ * Plugin Name: QA3 Site Security
  * Plugin URI: https://qsec.qa3.me
  * Description: Local security dashboard, file integrity, header preview and WordPress hardening.
- * Version: 1.0.2
+ * Version: 1.5.1
  * Requires at least: 6.6
  * Requires PHP: 8.3
  * Author: Behzad Qasemi (QA3)
@@ -33,7 +33,7 @@ if ( 'qa3-site-security/qa3-site-security.php' === plugin_basename( __FILE__ ) &
 	return;
 }
 
-const VERSION = '1.0.2';
+const VERSION = '1.5.1';
 const OPTION = 'qa3_wp_security_login';
 const PROJECT_URL = 'https://github.com/qa3me/qsec';
 
@@ -46,15 +46,18 @@ if ( ! function_exists( __NAMESPACE__ . '\\in_recovery' ) ) {
 add_action(
 	'init',
 	static function (): void {
-		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Private installs use the bundled locale, before a WordPress.org language pack exists.
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- WordPress 6.6 and direct installs use the bundled locale.
 		load_plugin_textdomain( 'qa3-site-security', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	},
 	0
 );
 
 require_once __DIR__ . '/includes/class-preview.php';
+require_once __DIR__ . '/includes/class-response-headers.php';
 require_once __DIR__ . '/includes/class-locale.php';
 require_once __DIR__ . '/includes/class-login.php';
+require_once __DIR__ . '/includes/class-login-route.php';
+require_once __DIR__ . '/includes/class-query-monitor.php';
 require_once __DIR__ . '/includes/class-option-state.php';
 require_once __DIR__ . '/includes/class-login-attempts.php';
 require_once __DIR__ . '/includes/class-login-guard.php';
@@ -63,12 +66,17 @@ require_once __DIR__ . '/includes/class-firewall.php';
 require_once __DIR__ . '/includes/class-hardening.php';
 
 Preview::register( __FILE__ );
+Response_Headers::register();
 Login::register( __FILE__ );
+Login_Route::register();
+Query_Monitor::register();
 Login_Guard::register();
 Firewall::register();
 Hardening::register();
 
 if ( is_admin() ) {
+	require_once __DIR__ . '/includes/class-legacy-social-data.php';
+	add_action( 'admin_init', array( Legacy_Social_Data::class, 'upgrade' ) );
 	require_once __DIR__ . '/includes/class-uploads-scanner.php';
 	require_once __DIR__ . '/includes/class-integrity.php';
 	require_once __DIR__ . '/includes/class-scan-history.php';
@@ -79,6 +87,7 @@ if ( is_admin() ) {
 	require_once __DIR__ . '/includes/class-dashboard.php';
 	require_once __DIR__ . '/includes/class-review.php';
 	require_once __DIR__ . '/includes/class-typography.php';
+	require_once __DIR__ . '/includes/class-header-audit.php';
 	require_once __DIR__ . '/includes/class-admin.php';
 	Core_Scan::register();
 	Review::register();

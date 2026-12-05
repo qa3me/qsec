@@ -5,6 +5,9 @@
 wp-config.php
 node_modules/
 vendor/
+!/assets/vendor/
+!/assets/vendor/glassify.js
+!/assets/vendor/glassify-license.txt
 /dist/
 /work/
 Thumbs.db
@@ -12,3 +15,4 @@ Thumbs.db
 /assets/farhang-dot1-bold.woff2
 /assets/farhang-font-license.txt
 /assets/tahrir-regular.woff2
+/assets/tahrir-font-license.txt

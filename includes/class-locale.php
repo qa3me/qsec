@@ -13,6 +13,10 @@ final class Locale {
 		return 1 === preg_match( '/^fa(?:[_-]|$)/i', determine_locale() );
 	}
 
+	public static function english(): bool {
+		return 1 === preg_match( '/^en(?:[_-]|$)/i', determine_locale() );
+	}
+
 	public static function date( string $style, int $timestamp, ?\DateTimeZone $timezone = null ): string {
 		if ( self::persian() ) {
 			$local = ( new \DateTimeImmutable( '@' . $timestamp ) )->setTimezone( $timezone ?? wp_timezone() );

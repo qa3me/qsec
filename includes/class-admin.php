@@ -8,7 +8,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Admin {
 	private const SCAN_ACTION = 'qa3_wp_security_scan';
 	private const SETTINGS_PAGE = 'options-general.php?page=qa3-wp-security';
-
 	public static function register( string $plugin_file ): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
 		add_action( 'admin_init', array( self::class, 'settings' ) );
@@ -18,7 +17,12 @@ final class Admin {
 				if ( 'settings_page_qa3-wp-security' === $hook ) {
 					wp_enqueue_style( 'qa3-dashboard', plugins_url( 'assets/dashboard.css', $plugin_file ), array(), VERSION );
 					Typography::dashboard( $plugin_file );
+					Header_Audit::enqueue( $plugin_file );
+					wp_enqueue_style( 'qsec-firewall-chart', plugins_url( 'assets/firewall-chart.css', $plugin_file ), array( 'qa3-dashboard' ), VERSION );
+					wp_enqueue_script( 'qsec-firewall-chart', plugins_url( 'assets/firewall-chart.js', $plugin_file ), array(), VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 					wp_enqueue_script( 'qa3-core-scan', plugins_url( 'assets/core-scan.js', $plugin_file ), array(), VERSION, true );
+					wp_enqueue_media();
+					wp_enqueue_script( 'qa3-login-logo', plugins_url( 'assets/login-logo.js', $plugin_file ), array( 'media-editor' ), VERSION, true );
 				}
 			}
 		);
@@ -45,6 +49,15 @@ final class Admin {
 				'show_in_rest'      => false,
 			)
 		);
+		register_setting(
+			Response_Headers::SETTINGS_GROUP,
+			Response_Headers::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( Response_Headers::class, 'sanitize' ),
+				'show_in_rest'      => false,
+			)
+		);
 	}
 
 	public static function menu(): void {
@@ -68,7 +81,7 @@ final class Admin {
 		$history = Scan_History::read( $summary, $now );
 		?>
 		<div class="wrap qa3-dashboard<?php echo Locale::persian() ? ' qa3-dashboard--fa' : ''; ?>">
-			<?php settings_errors(); ?>
+			<hr class="wp-header-end">
 			<?php Dashboard::overview( Hardening::checks(), $history, $now ); ?>
 			<?php if ( in_recovery() ) : ?>
 				<p class="notice notice-warning inline"><?php esc_html_e( 'Recovery mode is active. Qsec previews, sign-in protection, firewall and hardening are paused.', 'qa3-site-security' ); ?></p>
@@ -76,14 +89,21 @@ final class Admin {
 			<?php self::report( isset( $result['review'] ) ? null : $result ); ?>
 			<?php self::report( $core_report ?? null, 'qa3-core-report-title' ); ?>
 			<div class="qa3-tools">
-				<?php self::headers(); ?>
+				<?php Header_Audit::panel(); ?>
 				<?php self::scans( $core ); ?>
 				<?php self::policies(); ?>
-				<?php self::branding(); ?>
-				<?php Login_Guard::panel( $now ); ?>
 				<?php Firewall::panel( $now ); ?>
-				<?php Two_Factor::panel(); ?>
-				<?php Review::panel( $result['review'] ?? null, admin_url( self::SETTINGS_PAGE ), self::SCAN_ACTION ); ?>
+				<?php self::branding(); ?>
+				<div class="qa3-tool-stack">
+					<?php Login_Route::panel(); ?>
+					<?php Login_Guard::panel( $now ); ?>
+				</div>
+				<div class="qa3-tool-row qa3-panel--wide">
+					<?php Two_Factor::panel(); ?>
+					<?php Query_Monitor::panel(); ?>
+					<?php Review::panel( $result['review'] ?? null, admin_url( self::SETTINGS_PAGE ), self::SCAN_ACTION ); ?>
+				</div>
+				<?php self::security_request(); ?>
 			</div>
 			<?php if ( $history ) : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( self::SETTINGS_PAGE ) ); ?>" class="qa3-note">
@@ -93,6 +113,34 @@ final class Admin {
 			<?php endif; ?>
 			<p class="qa3-note"><a href="<?php echo esc_url( PROJECT_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Source code on GitHub', 'qa3-site-security' ); ?></a></p>
 		</div>
+		<?php
+	}
+
+	private static function security_request(): void {
+		?>
+		<section class="qa3-panel qa3-panel--wide qa3-panel--support" aria-labelledby="qsec-security-request-title">
+			<div class="qa3-support-copy">
+				<p class="qa3-support-brand" dir="ltr">QA3</p>
+				<h2 id="qsec-security-request-title"><?php esc_html_e( 'QA3 project and support', 'qa3-site-security' ); ?></h2>
+				<p><?php esc_html_e( 'Visit the developer website for project information and WordPress security support.', 'qa3-site-security' ); ?></p>
+				<a class="button qa3-support-link" href="https://qa3.me/" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e( 'Visit the QA3 website', 'qa3-site-security' ); ?>
+					<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+			</div>
+			<svg class="qa3-support-art" viewBox="0 0 360 146" aria-hidden="true" focusable="false">
+				<g fill="none" stroke="currentColor" opacity=".19">
+					<path d="M8 25h344M8 56h344M8 88h344M8 120h344M42 9v128m60-128v128m60-128v128m60-128v128m60-128v128m60-128v128"/>
+					<circle cx="222" cy="72" r="60"/><circle cx="222" cy="72" r="51" stroke-dasharray="1 5"/>
+				</g>
+				<path d="M16 111h28l24-32h38l21-26h49m88 20h40l21-30h19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6" opacity=".7"/>
+				<g fill="#102733" stroke="currentColor" stroke-width="1.5">
+					<circle cx="16" cy="111" r="5"/><circle cx="68" cy="79" r="7"/><circle cx="127" cy="53" r="5"/><circle cx="344" cy="43" r="5"/>
+				</g>
+				<path d="M222 30c-14 9-23 12-37 15v25c0 24 14 39 37 49 23-10 37-25 37-49V45c-14-3-23-6-37-15Z" fill="#153c3c" stroke="currentColor" stroke-width="2"/>
+				<path d="m208 72 9 9 19-20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+		</section>
 		<?php
 	}
 
@@ -171,19 +219,6 @@ final class Admin {
 		update_option( Scan_History::OPTION, $history, false );
 		$report['kind'] = $kind;
 		return $report;
-	}
-
-	private static function headers(): void {
-		?>
-		<section class="qa3-panel" aria-labelledby="qa3-headers-title">
-			<h2 id="qa3-headers-title"><?php esc_html_e( 'Security headers', 'qa3-site-security' ); ?></h2>
-			<p><?php esc_html_e( 'Read the site’s current headers and preview a draft Content Security Policy. Compare the pages that use different styles, fonts, scripts or APIs.', 'qa3-site-security' ); ?></p>
-			<?php if ( ! in_recovery() ) : ?>
-				<p><a class="button button-primary" href="<?php echo esc_url( Preview::url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Preview on the home page', 'qa3-site-security' ); ?></a></p>
-				<p class="qa3-note"><?php esc_html_e( 'Choose Qsec CSP preview in the front-end admin bar on other pages. The preview reports violations without blocking resources.', 'qa3-site-security' ); ?></p>
-			<?php endif; ?>
-		</section>
-		<?php
 	}
 
 	private static function scans( ?array $core ): void {
@@ -292,7 +327,9 @@ final class Admin {
 	}
 
 	private static function branding(): void {
-		$options = Login::settings();
+		$options  = Login::settings();
+		$logo     = Login::logo_url( $options );
+		$wordmark = Login::default_logo();
 		?>
 		<section class="qa3-panel" aria-labelledby="qa3-branding-title">
 			<h2 id="qa3-branding-title"><?php esc_html_e( 'Login branding', 'qa3-site-security' ); ?></h2>
@@ -320,12 +357,27 @@ final class Admin {
 					<label for="qa3-login-title"><?php esc_html_e( 'Title', 'qa3-site-security' ); ?></label>
 					<input class="regular-text" id="qa3-login-title" type="text" name="<?php echo esc_attr( OPTION ); ?>[title]" maxlength="120" value="<?php echo esc_attr( is_string( $options['title'] ?? null ) ? $options['title'] : '' ); ?>">
 				</p>
+				<div class="qa3-login-logo-control" id="qa3-login-logo-control" data-default-src="<?php echo esc_url( $wordmark ); ?>" data-dialog-title="<?php esc_attr_e( 'Select a logo for the login screen', 'qa3-site-security' ); ?>" data-dialog-button="<?php esc_attr_e( 'Use this logo', 'qa3-site-security' ); ?>">
+					<p><strong><?php esc_html_e( 'Login logo', 'qa3-site-security' ); ?></strong></p>
+					<img id="qa3-login-logo-preview" src="<?php echo esc_url( $logo ?: $wordmark ); ?>" width="140" alt="<?php esc_attr_e( 'Login logo preview', 'qa3-site-security' ); ?>">
+					<input id="qa3-login-logo-id" name="<?php echo esc_attr( OPTION ); ?>[logo_id]" type="hidden" value="<?php echo esc_attr( $logo ? (string) $options['logo_id'] : '0' ); ?>">
+					<p class="qa3-actions">
+						<button type="button" class="button" id="qa3-login-logo-choose"><?php esc_html_e( 'Choose an image', 'qa3-site-security' ); ?></button>
+						<button type="button" class="button" id="qa3-login-logo-reset"<?php echo $logo ? '' : ' disabled'; ?>><?php esc_html_e( 'Use the WordPress logo', 'qa3-site-security' ); ?></button>
+					</p>
+					<p class="description"><?php esc_html_e( 'Use a PNG, JPEG, WebP or AVIF from this site for the dark, light and device-matched designs.', 'qa3-site-security' ); ?></p>
+				</div>
 				<p>
 					<label for="qa3-login-color"><?php esc_html_e( 'Classic accent (optional, e.g. #1a5e79)', 'qa3-site-security' ); ?></label>
 					<input id="qa3-login-color" type="text" name="<?php echo esc_attr( OPTION ); ?>[color]" maxlength="7" pattern="#[0-9a-fA-F]{6}" placeholder="#1a5e79" value="<?php echo esc_attr( Login::color( $options['color'] ?? '' ) ); ?>">
 				</p>
-				<p><label><input type="hidden" name="<?php echo esc_attr( OPTION ); ?>[motion]" value="0"><input type="checkbox" name="<?php echo esc_attr( OPTION ); ?>[motion]" value="1" <?php checked( $options['motion'] ?? true ); ?>> <?php esc_html_e( 'Animate the shield and its four points in light and dark designs', 'qa3-site-security' ); ?></label></p>
-				<p><label><input type="hidden" name="<?php echo esc_attr( OPTION ); ?>[credit]" value="0"><input type="checkbox" name="<?php echo esc_attr( OPTION ); ?>[credit]" value="1" <?php checked( Login::show_credit( $options ) ); ?>> <?php esc_html_e( 'Show the author copyright in light and dark designs', 'qa3-site-security' ); ?></label></p>
+				<p>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( OPTION ); ?>[public_credit]" value="1" aria-describedby="qa3-login-credit-help" <?php checked( true, $options['public_credit'] ?? false ); ?>>
+						<?php esc_html_e( 'Show the QA3 credit on the public login page', 'qa3-site-security' ); ?>
+					</label>
+				</p>
+				<p id="qa3-login-credit-help"><?php esc_html_e( 'Displays “Secured by QA3” with a link to qsec.qa3.me on the styled login and recovery screens.', 'qa3-site-security' ); ?></p>
 				<?php submit_button( __( 'Save login branding', 'qa3-site-security' ), 'secondary', 'submit', false ); ?>
 			</form>
 		</section>

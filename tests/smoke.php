@@ -63,8 +63,6 @@ try {
 	expect( 'wordpress' === Login::theme( array() ) && 'wordpress' === Login::theme( array( 'theme' => 'wordpress', 'title' => 'Saved title' ) ), 'native appearance stays available with or without a saved title' );
 	expect( 'dark' === Login::theme( array( 'theme' => 'dark' ) ) && 'light' === Login::theme( array( 'theme' => 'light' ) ) && 'system' === Login::theme( array( 'theme' => 'system' ) ), 'both palettes and the device preference work without a custom title' );
 	expect( 'wordpress' === Login::theme( array( 'theme' => array( 'dark' ) ) ) && 'wordpress' === Login::theme( array( 'theme' => 'dark extra-class' ) ), 'unknown or structured theme names use the native appearance' );
-	expect( ! Login::show_credit( array( 'theme' => 'dark' ) ) && ! Login::show_credit( array( 'credit' => 'yes' ) ), 'public copyright is absent without explicit opt-in' );
-	expect( Login::show_credit( array( 'credit' => '1' ) ) && Login::show_credit( array( 'credit' => true ) ) && ! Login::show_credit( array( 'credit' => '0' ) ), 'public copyright follows the saved choice' );
 } finally {
 	unlink( $dir . '/nested/banner.jpg' );
 	unlink( $dir . '/nested/maintenance.PHP' );

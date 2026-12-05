@@ -12,9 +12,9 @@ final class Dashboard {
 		?>
 		<header class="qa3-hero">
 			<div>
-				<div class="qa3-brand"><?php esc_html_e( 'Qsec', 'qa3-site-security' ); ?> <span>QA3</span></div>
-				<h1><?php esc_html_e( 'Site security', 'qa3-site-security' ); ?></h1>
-				<p><?php esc_html_e( 'Review security headers, inspect files and manage WordPress safeguards from this site.', 'qa3-site-security' ); ?></p>
+				<div class="qa3-brand"><?php esc_html_e( 'Qsec by QA3', 'qa3-site-security' ); ?></div>
+				<h1><?php esc_html_e( 'WordPress security', 'qa3-site-security' ); ?></h1>
+				<p><?php esc_html_e( 'Inspect security headers and site files, review risks, and manage WordPress protection in one place.', 'qa3-site-security' ); ?></p>
 			</div>
 			<span class="qa3-mode"><?php echo esc_html( in_recovery() ? __( 'Recovery mode', 'qa3-site-security' ) : __( 'Local processing', 'qa3-site-security' ) ); ?></span>
 		</header>
@@ -24,7 +24,7 @@ final class Dashboard {
 			self::metric( __( 'Needs review', 'qa3-site-security' ), number_format_i18n( $statuses['review'] ?? 0 ), __( 'See recommendations below', 'qa3-site-security' ), 'review' );
 			self::metric(
 				__( 'Latest file scan', 'qa3-site-security' ),
-			null === $latest ? '—' : Locale::date( 'short', $latest ),
+				null === $latest ? '—' : Locale::date( 'short', $latest ),
 				null === $latest ? __( 'Run a scan to start your history', 'qa3-site-security' ) : wp_date( get_option( 'time_format' ), $latest ),
 				'info'
 			);

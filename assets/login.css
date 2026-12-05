@@ -1,12 +1,8 @@
 .login.qsec-login--classic {
-	background: radial-gradient(ellipse at 75% 0%, #d4ebe5 0, #f2f7f8 44%, #f2f7f8 100%);
+	background: radial-gradient(ellipse at 75% 0%, #d4ebe5, #f2f7f8 55%);
 }
-.login.qsec-login--classic #login {
-	width: min(358px, calc(100% - 36px));
-}
-.login.qsec-login--classic :is(form, .message, .notice, #login_error) {
-	border-radius: 8px;
-}
+.login.qsec-login--classic #login { width: min(358px, calc(100% - 36px)); }
+.login.qsec-login--classic :is(form, .message, .notice, #login_error) { border-radius: 8px; }
 .login.qsec-login--classic form {
 	border-color: #d1dfe2;
 	border-radius: 14px;
@@ -21,235 +17,345 @@
 }
 
 .login.qsec-login--preset {
-	--qsec-page: #edf5f0;
-	--qsec-panel: #fff;
-	--qsec-text: #132d26;
-	--qsec-muted: #405c53;
-	--qsec-accent: #08634d;
-	--qsec-button: #08634d;
-	--qsec-button-text: #fff;
-	--qsec-hover: #064d3b;
-	--qsec-border: #a0b9af;
-	--qsec-field: #fbfdfb;
-	--qsec-art: #d5ebe0;
-	--qsec-glow: #b5e8d3;
-	--qsec-grid: #51917b;
-	--qsec-shadow: rgb(24 64 51 / 13%);
-	--qsec-error: #a32b32;
-	--qsec-column-width: min(420px, calc(50% - 48px));
-	--qsec-column-start: calc(75% - min(210px, 25% - 24px));
+	--qsec-page: #eaf2ee;
+	--qsec-edge: #e4eeed;
+	--qsec-wash: rgb(121 200 166 / .32);
+	--qsec-cool: rgb(142 174 196 / .19);
+	--qsec-glass: rgb(249 255 252 / .66);
+	--qsec-shine: rgb(255 255 255 / .55);
+	--qsec-text: #15322a;
+	--qsec-muted: #47655b;
+	--qsec-accent: #165d49;
+	--qsec-button: #175d49;
+	--qsec-on-button: #f6fffa;
+	--qsec-hover: #104d3b;
+	--qsec-line: rgb(55 109 88 / .24);
+	--qsec-input-line: #6b887c;
+	--qsec-field: rgb(255 255 255 / .43);
+	--qsec-active: rgb(255 255 255 / .7);
+	--qsec-shadow: rgb(40 81 70 / .16);
+	--qsec-error: #9c2742;
 	color-scheme: light;
-	position: relative;
-	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	min-block-size: 100vh;
+	min-block-size: 100svh;
 	margin: 0;
-	color: var(--qsec-text);
+	padding: clamp(16px, 4vw, 42px);
 	background: var(--qsec-page);
+	color: var(--qsec-text);
+	font-family: system-ui, sans-serif;
 }
 
 .login.qsec-login--dark {
-	--qsec-page: #081510;
-	--qsec-panel: #10241c;
-	--qsec-text: #effaf3;
-	--qsec-muted: #b6d2c4;
-	--qsec-accent: #57e5ac;
-	--qsec-button: #50dda6;
-	--qsec-button-text: #072419;
-	--qsec-hover: #83eec1;
-	--qsec-border: #58776a;
-	--qsec-field: #091c14;
-	--qsec-art: #0a2117;
-	--qsec-glow: #1b563e;
-	--qsec-grid: #6ec6a1;
-	--qsec-shadow: rgb(0 0 0 / 35%);
-	--qsec-error: #ff919a;
+	--qsec-page: #091411;
+	--qsec-edge: #0a1318;
+	--qsec-wash: rgb(55 145 112 / .40);
+	--qsec-cool: rgb(58 102 130 / .30);
+	--qsec-glass: rgb(24 47 42 / .64);
+	--qsec-shine: rgb(171 255 219 / .105);
+	--qsec-text: #effaf5;
+	--qsec-muted: #b3c9c1;
+	--qsec-accent: #94e4bf;
+	--qsec-button: #a4edcc;
+	--qsec-on-button: #092a21;
+	--qsec-hover: #c0f6df;
+	--qsec-line: rgb(172 230 208 / .25);
+	--qsec-input-line: #719d8e;
+	--qsec-field: rgb(156 212 197 / .095);
+	--qsec-active: rgb(164 235 209 / .16);
+	--qsec-shadow: rgb(0 0 0 / .42);
+	--qsec-error: #ffaabb;
 	color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	.login.qsec-login--system {
-		--qsec-page: #081510;
-		--qsec-panel: #10241c;
-		--qsec-text: #effaf3;
-		--qsec-muted: #b6d2c4;
-		--qsec-accent: #57e5ac;
-		--qsec-button: #50dda6;
-		--qsec-button-text: #072419;
-		--qsec-hover: #83eec1;
-		--qsec-border: #58776a;
-		--qsec-field: #091c14;
-		--qsec-art: #0a2117;
-		--qsec-glow: #1b563e;
-		--qsec-grid: #6ec6a1;
-		--qsec-shadow: rgb(0 0 0 / 35%);
-		--qsec-error: #ff919a;
+		--qsec-page: #091411;
+		--qsec-edge: #0a1318;
+		--qsec-wash: rgb(55 145 112 / .40);
+		--qsec-cool: rgb(58 102 130 / .30);
+		--qsec-glass: rgb(24 47 42 / .64);
+		--qsec-shine: rgb(171 255 219 / .105);
+		--qsec-text: #effaf5;
+		--qsec-muted: #b3c9c1;
+		--qsec-accent: #94e4bf;
+		--qsec-button: #a4edcc;
+		--qsec-on-button: #092a21;
+		--qsec-hover: #c0f6df;
+		--qsec-line: rgb(172 230 208 / .25);
+		--qsec-input-line: #719d8e;
+		--qsec-field: rgb(156 212 197 / .095);
+		--qsec-active: rgb(164 235 209 / .16);
+		--qsec-shadow: rgb(0 0 0 / .42);
+		--qsec-error: #ffaabb;
 		color-scheme: dark;
 	}
 }
 
 .qsec-login-art {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background: linear-gradient(145deg, var(--qsec-page) 25%, var(--qsec-edge));
+}
+.qsec-login-ambient {
 	position: absolute;
-	inset-block: 0;
-	inset-inline-start: 0;
-	display: grid;
-	width: 50%;
-	place-items: center;
-	background: radial-gradient(ellipse at center, var(--qsec-glow), var(--qsec-art) 68%);
-	border-inline-end: 1px solid var(--qsec-border);
-	color: var(--qsec-accent);
+	inset: -7%;
+	background:
+		radial-gradient(ellipse 52% 59% at 39% 29%, var(--qsec-wash), transparent 78%),
+		radial-gradient(ellipse 57% 65% at 76% 79%, var(--qsec-cool), transparent 81%);
+	transform: translate3d(var(--qsec-drift-x, 0), var(--qsec-drift-y, 0), 0);
+	transition: transform 560ms cubic-bezier(.2, .65, .3, 1);
+}
+
+.qsec-login-frame.qsec-glassify-surface {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: min(100%, 418px);
+	min-width: 0;
+	padding: clamp(20px, 4vw, 34px);
+	border: 1px solid var(--qsec-line);
+	border-radius: 24px;
+	background: linear-gradient(145deg, var(--qsec-shine), transparent 42%), var(--qsec-glass);
+	box-shadow: 0 28px 80px var(--qsec-shadow), inset 0 1px 0 var(--qsec-shine);
+	filter: none;
+	-webkit-backdrop-filter: blur(16px) saturate(125%);
+	backdrop-filter: blur(16px) saturate(125%);
+	transition: transform 450ms cubic-bezier(.2, .65, .3, 1);
+}
+@supports (backdrop-filter: blur(16px) url("#qsec-glassify-displacement")) {
+	.qsec-login-frame.qsec-glassify-surface {
+		backdrop-filter: blur(16px) saturate(125%) url("#qsec-glassify-displacement");
+	}
+}
+.qsec-login-frame::before {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(225px circle at var(--qsec-light-x, 50%) var(--qsec-light-y, 0%), var(--qsec-shine), transparent);
+	content: "";
 	pointer-events: none;
 }
-
-.qsec-login-graphic {
-	display: block;
-	width: min(84%, 440px);
-	height: auto;
+.qsec-login-frame--following {
+	transform: perspective(1050px) rotateX(var(--qsec-tilt-x, 0deg)) rotateY(var(--qsec-tilt-y, 0deg));
 }
-
-.qsec-login-grid {
-	color: var(--qsec-grid);
-	opacity: .45;
-}
-
-.qsec-login-shield {
-	fill: var(--qsec-art);
-	stroke: currentColor;
-	stroke-width: 4;
-	transform-origin: center;
-}
-
-.qsec-login-nodes {
-	opacity: .8;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.login:not(.qsec-login--still) .qsec-login-shield {
-		animation: qsec-shield-in 650ms ease-out both;
-	}
-
-	.login:not(.qsec-login--still) .qsec-login-nodes circle {
-		transform-box: fill-box;
-		transform-origin: center;
-		animation: qsec-node-pulse 5.6s ease-in-out infinite;
-		animation-delay: var(--qsec-node-delay, 0s);
-	}
-
-	.qsec-login-nodes circle:nth-child(2) { --qsec-node-delay: 1.4s; }
-	.qsec-login-nodes circle:nth-child(3) { --qsec-node-delay: 2.8s; }
-	.qsec-login-nodes circle:nth-child(4) { --qsec-node-delay: 4.2s; }
-}
-
-@keyframes qsec-shield-in {
-	from { opacity: .2; transform: translateY(6px) scale(.95); }
-	to { opacity: 1; transform: none; }
-}
-
-@keyframes qsec-node-pulse {
-	0%, 36%, 100% { opacity: .58; transform: scale(1); }
-	18% { opacity: 1; transform: scale(1.24); }
-}
-
-.login.qsec-login--preset :is(#login, .language-switcher, .qsec-login-credit) {
-	box-sizing: border-box;
-	position: relative;
-	width: var(--qsec-column-width);
-	margin-inline: var(--qsec-column-start) auto;
+@media (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) {
+	.qsec-login-frame, .qsec-login-ambient { transform: none; transition: none; }
 }
 
 .login.qsec-login--preset #login {
-	padding: clamp(56px, 13vh, 144px) 0 0;
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0;
 }
-
-.qsec-login--preset .wp-login-logo a {
-	width: auto;
-	height: auto;
-	margin-block-end: 20px;
-	background: none;
+.qsec-login--preset .wp-login-logo { display: none; }
+.qsec-login-masthead { margin-block-end: 18px; }
+.qsec-login-topline {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-block-size: 32px;
+	padding-inline: 70px;
+}
+.qsec-login-brand-link, .qsec-login-brand-link picture { display: block; max-width: 100%; }
+.qsec-login-brand-link:has(.qsec-login-default-brand) {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--qsec-text);
-	font-size: clamp(1.6rem, 4vw, 2.4rem);
+	text-decoration: none;
+}
+.qsec-login-default-brand { width: 30px; flex: 0 0 30px; }
+.qsec-login-default-brand-text { font: 600 .95rem/1.25 system-ui, sans-serif; }
+.qsec-login-mark {
+	display: block;
+	width: 116px;
+	max-width: 100%;
+	height: auto;
+	margin-inline: auto;
+}
+.qsec-login-mark--custom {
+	width: auto;
+	max-width: min(125px, 100%);
+	max-height: 44px;
+	object-fit: contain;
+}
+.qsec-login-title {
+	margin: 13px 0 17px;
+	color: var(--qsec-text);
+	font-size: clamp(1.35rem, 4.8vw, 1.8rem);
 	font-weight: 700;
-	letter-spacing: -.025em;
-	line-height: 1.16;
-	text-indent: 0;
+	letter-spacing: -.04em;
+	line-height: 1.2;
+	text-align: center;
 	overflow-wrap: anywhere;
+}
+html[dir="rtl"] .qsec-login-title { letter-spacing: 0; }
+html:lang(fa) .qsec-login-title { font-family: "Qsec Vazirmatn", Tahoma, system-ui, sans-serif; }
+
+.qsec-login-languages {
+	position: absolute;
+	inset-inline-end: -3px;
+	display: flex;
+	align-items: center;
+	color: var(--qsec-muted);
+	direction: ltr;
+}
+.qsec-login-languages svg { margin-inline-end: 2px; }
+.qsec-login-languages a, .qsec-login-tabs a {
+	display: grid;
+	place-items: center;
+	min-block-size: 31px;
+	padding-inline: 5px;
+	border-radius: 7px;
+	color: var(--qsec-muted);
+	font-size: .78rem;
+	font-weight: 650;
+	text-align: center;
+	text-decoration: none;
+}
+.qsec-login-languages a {
+	min-inline-size: 25px;
+	min-block-size: 28px;
+	padding-inline: 0;
+}
+.qsec-login-languages [aria-current] { color: var(--qsec-accent); }
+.qsec-login-tabs [aria-current] {
+	color: var(--qsec-accent);
+	background: var(--qsec-active);
+	box-shadow: inset 0 0 0 1px var(--qsec-line);
+}
+.qsec-login-tabs {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	align-items: stretch;
+	gap: 4px;
+	padding: 3px;
+	border: 1px solid var(--qsec-line);
+	border-radius: 10px;
+	background: var(--qsec-field);
 }
 
 .login.qsec-login--preset #login :is(form, .message, .notice, #login_error, .success) {
 	color: var(--qsec-text);
-	background: var(--qsec-panel);
-	border-radius: 12px;
+	border-radius: 10px;
 }
-
 .login.qsec-login--preset #login form {
-	padding: 28px;
-	border: 1px solid var(--qsec-border);
-	border-radius: 18px;
-	box-shadow: 0 12px 34px var(--qsec-shadow);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
 }
-
+.login.qsec-login--preset #login :is(.message, .notice, #login_error, .success) { background: var(--qsec-field); }
 .login.qsec-login--preset #login_error { border-inline-start-color: var(--qsec-error); }
 .login.qsec-login--preset .message { border-inline-start-color: var(--qsec-accent); }
-.login.qsec-login--preset #login :is(label, .description, .indicator-hint) { color: var(--qsec-text); }
-.login.qsec-login--preset #login :is(#nav, #backtoblog) { padding-inline: 0; }
-.login.qsec-login--preset #login :is(#nav a, #backtoblog a, .privacy-policy-link, .button.wp-hide-pw) { color: var(--qsec-accent); }
-.login.qsec-login--preset :is(#login input:not([type=submit]):not([type=hidden]), #language-switcher select) {
+.login.qsec-login--preset #login label {
+	display: inline-block;
+	margin-block-end: 5px;
+	color: var(--qsec-text);
+	font-size: .84rem;
+	font-weight: 550;
+}
+.login.qsec-login--preset #login :is(.description, .indicator-hint) { color: var(--qsec-muted); }
+.login.qsec-login--preset #login input:not([type="submit"]):not([type="hidden"]) {
 	color: var(--qsec-text);
 	background-color: var(--qsec-field);
-	border-color: var(--qsec-border);
+	border-color: var(--qsec-input-line);
 }
-
-.login.qsec-login--preset #language-switcher {
-	margin-block: 20px 0;
+.login.qsec-login--preset #login input.input {
+	min-height: 43px;
+	margin-block-end: 13px;
+	border-radius: 9px;
+	font-size: 1rem;
 }
-
-.login.qsec-login--preset #language-switcher select {
-	appearance: auto;
-	padding-inline: 12px;
-	background-image: none;
+.login.qsec-login--preset #loginform :is(#user_login, #user_pass) {
+	background-position: left 11px center;
+	background-repeat: no-repeat;
+	background-size: 16px 16px;
+	padding-left: 36px;
 }
-
-.login.qsec-login--preset #language-switcher .button {
-	color: var(--qsec-accent);
-	background: var(--qsec-field);
-	border-color: var(--qsec-border);
+.login.qsec-login--preset #loginform #user_login {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23679284' stroke-width='1.2'%3E%3Crect x='1.5' y='3.5' width='13' height='9' rx='1.5'/%3E%3Cpath d='m2 5 6 4 6-4'/%3E%3C/svg%3E");
 }
-
-.login.qsec-login--preset #login .button-primary {
-	color: var(--qsec-button-text);
+.login.qsec-login--preset #loginform #user_pass {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23679284' stroke-width='1.2'%3E%3Crect x='3.1' y='7' width='9.8' height='6.5' rx='1.5'/%3E%3Cpath d='M5 7V5a3 3 0 1 1 6 0v2m-3 2.5v1.8'/%3E%3C/svg%3E");
+}
+html[dir="rtl"] .login.qsec-login--preset #loginform #user_login {
+	background-position: right 11px center;
+	padding-left: 12px;
+	padding-right: 36px;
+}
+.login.qsec-login--preset #login input.input:focus {
+	border-color: var(--qsec-accent);
+	box-shadow: none;
+}
+.login.qsec-login--preset #login .forgetmenot {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 7px;
+	float: none;
+	margin-block: 2px 13px;
+}
+.login.qsec-login--preset #login .forgetmenot :is(input, label) { margin: 0; }
+.login.qsec-login--preset #login .forgetmenot input { width: 16px; height: 16px; }
+.login.qsec-login--preset #login .button.wp-hide-pw { color: var(--qsec-accent); }
+.login.qsec-login--preset #login .submit .button-primary {
+	float: none;
+	width: 100%;
+	min-height: 43px;
+	margin: 0;
+	border: 0;
+	border-radius: 9px;
 	background: var(--qsec-button);
-	border-color: var(--qsec-button);
-	font-weight: 600;
+	color: var(--qsec-on-button);
+	font-weight: 700;
 }
-
-.login.qsec-login--preset #login .button-primary:hover { background: var(--qsec-hover); border-color: var(--qsec-hover); }
-.login.qsec-login--preset :is(#login, #language-switcher) :is(a, button, input, select):focus-visible {
+.login.qsec-login--preset #login .button-primary:hover { background: var(--qsec-hover); }
+.login.qsec-login--preset #login .button-primary:disabled { opacity: .58; }
+.login.qsec-login--preset #login :is(#nav, #backtoblog) {
+	margin-block: 12px 0;
+	padding-inline: 0;
+	text-align: center;
+}
+.login.qsec-login--preset #login:has(.qsec-login-tabs) #nav,
+.login.qsec-login--preset #login:has(.qsec-login-brand-link) #backtoblog { display: none; }
+.login.qsec-login--preset :is(#nav a, #backtoblog a, .privacy-policy-link, .qsec-login-credit a) { color: var(--qsec-accent); }
+.login.qsec-login--preset .privacy-policy-page-link { margin: 12px 0 0; }
+.login.qsec-login--preset .qsec-login-frame :is(a, button, input, select):focus-visible {
 	outline: 2px solid var(--qsec-accent);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
-
-.login.qsec-login--preset #login .button-primary:disabled { opacity: .52; }
 
 .qsec-login-credit {
-	margin-block: 16px 36px;
+	position: relative;
+	margin-block: 12px 0;
 	color: var(--qsec-muted);
 	text-align: center;
-	font-size: .82rem;
+	font-size: .76rem;
+}
+.qsec-login-credit a { display: inline-flex; align-items: baseline; gap: .4em; text-underline-offset: .2em; }
+.qsec-login-credit:lang(fa) { font-size: .85rem; }
+
+html[dir="rtl"] .login.qsec-login--preset :is(#login label, #login .button-primary, .qsec-login-tabs a) {
+	font-size: .95rem;
 }
 
-@media (max-width: 760px) {
-	.login.qsec-login--preset {
-		--qsec-column-width: min(420px, calc(100% - 36px));
-		--qsec-column-start: auto;
-	}
+@media (max-width: 440px) {
+	.qsec-login-frame.qsec-glassify-surface { border-radius: 20px; }
+	.qsec-login-topline { padding-inline: 62px; }
+	.qsec-login-languages a { min-inline-size: 22px; }
+}
 
-	.qsec-login-art {
-		position: relative;
-		width: 100%;
-		height: 108px;
-		border: 0;
-		border-block-end: 1px solid var(--qsec-border);
-	}
-	.qsec-login-graphic { width: 95px; }
-	.login.qsec-login--preset #login {
-		padding-block-start: 28px;
-	}
+@media (forced-colors: active) {
+	.qsec-login-frame, .qsec-login-tabs { border: 1px solid ButtonBorder; }
+	.qsec-login-tabs [aria-current], .qsec-login-languages [aria-current] { outline: 1px solid Highlight; }
 }

@@ -418,9 +418,6 @@ msgstr "پیش‌نمایش صفحهٔ اصلی"
 msgid "Public URL uses HTTPS"
 msgstr "نشانی عمومی سایت از HTTPS استفاده می‌کند"
 
-msgid "Read the site’s current headers and preview a draft Content Security Policy. Compare the pages that use different styles, fonts, scripts or APIs."
-msgstr "هدرهای فعلی سایت را ببینید و پیش‌نویس CSP را امتحان کنید. صفحه‌هایی با استایل، فونت، اسکریپت یا API متفاوت را مقایسه کنید."
-
 msgid "Reading response headers…"
 msgstr "در حال خواندن هدرهای پاسخ…"
 
@@ -439,8 +436,8 @@ msgstr "بررسی"
 msgid "Review hardening controls"
 msgstr "مشاهدهٔ تنظیمات سخت‌سازی"
 
-msgid "Review security headers, inspect files and manage WordPress safeguards from this site."
-msgstr "هدرهای امنیتی را بررسی کنید، فایل‌ها را بازرسی کنید و حفاظت وردپرس را از همین سایت مدیریت کنید."
+msgid "Inspect security headers and site files, review risks, and manage WordPress protection in one place."
+msgstr "هدرهای امنیتی و فایل‌های سایت را بررسی کنید، موارد نیازمند پیگیری را ببینید و تنظیمات حفاظتی وردپرس را یک‌جا مدیریت کنید."
 
 msgid "Review update information already on this site and the two-factor status of administrators. The review runs when requested."
 msgstr "اطلاعات به‌روزرسانیِ موجود در سایت و وضعیت ورود دومرحله‌ای مدیران را ببینید. بررسی با درخواست شما اجرا می‌شود."
@@ -490,8 +487,11 @@ msgstr "برنامهٔ احراز هویت را در پروفایل وردپرس
 msgid "Seven-day file findings bar chart"
 msgstr "نمودار میله‌ای یافته‌های فایل در هفت روز"
 
-msgid "Site security"
-msgstr "امنیت سایت"
+msgid "WordPress security"
+msgstr "امنیت وردپرس"
+
+msgid "Qsec by QA3"
+msgstr "کیوسِک از QA3"
 
 msgid "Start core scan"
 msgstr "شروع اسکن هسته"
@@ -574,3 +574,356 @@ msgstr "پیشخوان امنیتی محلی، یکپارچگی فایل‌ها�
 msgid "Deactivate the previous Qsec Security installation before activating QA3. Your settings will be preserved."
 msgstr "پیش از فعال‌کردن QA3، نسخهٔ قبلی کیوسِک را غیرفعال کنید. تنظیمات شما حفظ می‌شوند."
 
+msgid "Welcome back"
+msgstr "خوش برگشتی"
+
+msgid "Create an account"
+msgstr "ساخت حساب کاربری"
+
+msgid "Recover your password"
+msgstr "بازیابی رمز عبور"
+
+msgid "Set a new password"
+msgstr "تنظیم رمز عبور جدید"
+
+msgid "Login language"
+msgstr "زبان صفحهٔ ورود"
+
+msgid "Sign in"
+msgstr "ورود"
+
+msgid "Sign up"
+msgstr "ثبت‌نام"
+
+msgid "Forgot password?"
+msgstr "رمز را فراموش کرده‌ای؟"
+
+msgid "Account access"
+msgstr "دسترسی به حساب"
+
+msgid "Select a logo for the login screen"
+msgstr "انتخاب لوگوی صفحهٔ ورود"
+
+msgid "Use this logo"
+msgstr "استفاده از این لوگو"
+
+msgid "Login logo"
+msgstr "لوگوی صفحهٔ ورود"
+
+msgid "Login logo preview"
+msgstr "پیش‌نمایش لوگوی ورود"
+
+msgid "Choose an image"
+msgstr "انتخاب تصویر"
+
+msgid "Use WordPress wordmark"
+msgstr "استفاده از نشان نوشتاری وردپرس"
+
+msgid "Use a PNG, JPEG, WebP or AVIF from this site for the dark, light and device-matched designs."
+msgstr "برای طرح‌های تیره، روشن و هماهنگ با دستگاه، یک تصویر PNG، JPEG، WebP یا AVIF از همین سایت انتخاب کنید."
+
+msgid "Animate the background and shield"
+msgstr "متحرک‌کردن پس‌زمینه و نشان سپر"
+
+msgid "Show the QA3 credit and project link on the login screen"
+msgstr "نمایش اعتبار QA3 و پیوند پروژه در صفحهٔ ورود"
+
+msgid "Username or Email Address"
+msgstr "نام کاربری یا نشانی ایمیل"
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Password"
+msgstr "رمز عبور"
+
+msgid "Show password"
+msgstr "نمایش رمز عبور"
+
+msgid "Hide password"
+msgstr "پنهان‌کردن رمز عبور"
+
+msgid "Remember Me"
+msgstr "مرا به خاطر بسپار"
+
+msgid "Get New Password"
+msgstr "دریافت پیوند بازیابی"
+
+msgid "New password"
+msgstr "رمز عبور جدید"
+
+msgid "Generate Password"
+msgstr "ساخت رمز عبور"
+
+msgid "Save Password"
+msgstr "ذخیرهٔ رمز عبور"
+
+msgid "Back to site"
+msgstr "بازگشت به سایت"
+
+msgid "Forgot?"
+msgstr "بازیابی رمز"
+
+msgid "Login address"
+msgstr "نشانی ورود"
+
+msgid "Login slug"
+msgstr "نامک ورود"
+
+msgid "Leave this field blank to use the original WordPress login address."
+msgstr "برای استفاده از نشانی اصلی ورود وردپرس، این کادر را خالی بگذارید."
+
+msgid "This permalink configuration uses the login slug in a query parameter."
+msgstr "در ساختار فعلی پیوندهای یکتا، نامک ورود به‌صورت پارامتر نشانی به کار می‌رود."
+
+msgid "Save login address"
+msgstr "ذخیرهٔ نشانی ورود"
+
+msgid "Open current login address"
+msgstr "باز کردن نشانی فعلی ورود"
+
+msgid "Open original WordPress login"
+msgstr "باز کردن ورود اصلی وردپرس"
+
+msgid "Enter a single login slug of up to 64 letters and numbers, with optional hyphens."
+msgstr "یک نامک با حداکثر ۶۴ حرف لاتین یا رقم وارد کنید. استفاده از خط تیره مجاز است."
+
+msgid "This address is already used on the site. Choose a different login slug."
+msgstr "این نشانی در سایت استفاده می‌شود. نامک دیگری برای ورود انتخاب کنید."
+
+msgid "Database query monitor"
+msgstr "مانیتور کوئری‌های پایگاه‌داده"
+
+msgid "Measure one request after WordPress checks your account. Qsec keeps a summary of counts and timings for 10 minutes and displays it in this session."
+msgstr "پس از تأیید حساب شما در وردپرس، یک درخواست اندازه‌گیری می‌شود. کیوسِک خلاصهٔ تعداد و زمان کوئری‌ها را تا ۱۰ دقیقه نگه می‌دارد و در همین نشست نشان می‌دهد."
+
+msgid "Measure Qsec dashboard"
+msgstr "اندازه‌گیری داشبورد کیوسِک"
+
+msgid "Measure homepage"
+msgstr "اندازه‌گیری صفحهٔ اصلی"
+
+msgid "Refresh report"
+msgstr "به‌روزرسانی گزارش"
+
+msgid "Measuring this request. Refresh the report after the page finishes loading."
+msgstr "در حال اندازه‌گیری این درخواست. پس از بارگذاری صفحه، گزارش را به‌روزرسانی کنید."
+
+msgid "Query timing is unavailable with the current site settings."
+msgstr "زمان‌سنجی کوئری‌ها با تنظیمات فعلی سایت در دسترس نیست."
+
+msgid "Homepage"
+msgstr "صفحهٔ اصلی"
+
+msgid "Qsec dashboard"
+msgstr "داشبورد کیوسِک"
+
+msgid "%1$s · %2$s queries · %3$s ms database time"
+msgstr "%1$s · %2$s کوئری · %3$s میلی‌ثانیه زمان پایگاه‌داده"
+
+msgid "Measurement limit reached. Results cover the first 5,000 queries."
+msgstr "سقف اندازه‌گیری پر شد. نتیجه شامل ۵٬۰۰۰ کوئری اول است."
+
+msgid "No database queries were reported for this request."
+msgstr "برای این درخواست هیچ کوئری پایگاه‌داده‌ای گزارش نشد."
+
+msgid "Database queries by type"
+msgstr "کوئری‌های پایگاه‌داده بر اساس نوع"
+
+msgid "Query type"
+msgstr "نوع کوئری"
+
+msgid "Queries"
+msgstr "تعداد کوئری"
+
+msgid "Total (ms)"
+msgstr "زمان کل (میلی‌ثانیه)"
+
+msgid "Slow (50 ms or more)"
+msgstr "کند (۵۰ میلی‌ثانیه یا بیشتر)"
+
+msgid "Slowest (ms)"
+msgstr "کندترین (میلی‌ثانیه)"
+
+msgid "Metadata"
+msgstr "فراداده"
+
+msgid "Other"
+msgstr "سایر"
+
+msgid "Request site hardening"
+msgstr "درخواست ایمن‌سازی وب‌سایت"
+
+msgid "Get a professional security review and a hardening plan tailored to your WordPress site."
+msgstr "برای سایت وردپرسی خود ارزیابی تخصصی امنیت و برنامهٔ ایمن‌سازی متناسب دریافت کنید."
+
+msgid "Discuss site security"
+msgstr "درخواست بررسی امنیت"
+
+msgid "Secured by QA3"
+msgstr "ایمن شده توسط QA3"
+
+msgid "QA3 project and support"
+msgstr "پروژه و پشتیبانی QA3"
+
+msgid "Visit the developer website for project information and WordPress security support."
+msgstr "برای اطلاعات پروژه و پشتیبانی امنیت وردپرس به وب‌سایت توسعه‌دهنده مراجعه کنید."
+
+msgid "Visit the QA3 website"
+msgstr "بازدید از وب‌سایت QA3"
+
+msgid "Use the WordPress logo"
+msgstr "استفاده از نشان وردپرس"
+
+msgid "Show the QA3 credit on the public login page"
+msgstr "نمایش اعتبار QA3 در صفحهٔ عمومی ورود"
+
+msgid "Displays “Secured by QA3” with a link to qsec.qa3.me on the styled login and recovery screens."
+msgstr "عبارت «ایمن شده توسط QA3» و پیوند qsec.qa3.me را در طرح‌های کیوسِک برای ورود و بازیابی رمز نمایش می‌دهد."
+
+msgid "Respect the declared document type"
+msgstr "جلوگیری از حدس نوع سند"
+
+msgid "Helps prevent browsers from guessing a different type for the HTML page."
+msgstr "از مرورگر می‌خواهد صفحه را مطابق نوع محتوای اعلام‌شده بخواند."
+
+msgid "Limit cross-site referrer details"
+msgstr "محدود کردن جزئیات ارجاع به سایت‌های دیگر"
+
+msgid "Shares the origin with other HTTPS sites and preserves the normal referrer within your site."
+msgstr "برای سایت‌های HTTPS دیگر فقط مبدأ را می‌فرستد. ارجاع درون سایت طبق روال عادی کار می‌کند."
+
+msgid "Restrict who can embed your pages"
+msgstr "محدود کردن نمایش صفحات در iframe"
+
+msgid "Enable only if other sites do not need to embed your pages in an iframe. Same-origin embeds still work."
+msgstr "اگر سایت‌های دیگر صفحه‌های شما را در iframe نمایش نمی‌دهند، این گزینه را فعال کنید. نمایش در iframe هم‌مبدأ همچنان کار می‌کند."
+
+msgid "Apply security headers"
+msgstr "اعمال هدرهای امنیتی"
+
+msgid "Choose which headers Qsec may add to public HTML pages served by WordPress. Headers already set by WordPress or another plugin are preserved."
+msgstr "هدرهایی را انتخاب کنید که کیوسِک می‌تواند به صفحه‌های عمومی HTML وردپرس اضافه کند. هدرهای موجود وردپرس یا افزونه‌های دیگر حفظ می‌شوند."
+
+msgid "Check the public response before and after saving. Cached pages and headers added by your host or CDN may differ. Clear affected caches to see changes after enabling or disabling a header."
+msgstr "پاسخ عمومی را قبل و بعد از ذخیره بررسی کنید. پاسخ کش‌شده یا هدرهای هاست و CDN ممکن است متفاوت باشند. برای دیدن اثر فعال یا غیرفعال کردن هدر، کش صفحات مربوط را پاک کنید."
+
+msgid "Save header settings"
+msgstr "ذخیرهٔ تنظیمات هدر"
+
+msgid "Save a proposed login slug, then verify the address in your browser before activating it."
+msgstr "نامک پیشنهادی را ذخیره کنید. سپس نشانی تازه را در مرورگر باز و تأیید کنید تا بتوانید آن را فعال کنید."
+
+msgid "Verify proposed login address"
+msgstr "بررسی نشانی پیشنهادی ورود"
+
+msgid "This address opened successfully. Activate it to retire the original WordPress login address and any previous custom login address."
+msgstr "نشانی به‌درستی باز شد. با فعال‌سازی آن، نشانی اصلی وردپرس و هر نشانی سفارشی قبلی برای ورود عادی بسته می‌شوند."
+
+msgid "Activate verified login address"
+msgstr "فعال‌سازی نشانی تأییدشده"
+
+msgid "The original WordPress login address stays available until you verify and activate a custom address."
+msgstr "نشانی اصلی ورود وردپرس تا زمان تأیید و فعال‌سازی نشانی سفارشی در دسترس است."
+
+msgid "Verify the proposed login address before activating it."
+msgstr "پیش از فعال‌سازی، نشانی پیشنهادی ورود را تأیید کنید."
+
+msgid "Could not save the login address. Try again."
+msgstr "ذخیرهٔ نشانی ورود انجام نشد. دوباره تلاش کنید."
+
+msgid "Firewall activity"
+msgstr "فعالیت دیوار آتش"
+
+msgid "Seven-day firewall activity"
+msgstr "فعالیت هفت‌روزهٔ دیوار آتش"
+
+msgid "Reported only"
+msgstr "فقط گزارش‌شده"
+
+msgid "View rule totals"
+msgstr "نمایش شمارش بر پایهٔ قاعده"
+
+msgid "Firewall activity could not refresh. Reload this page to reconnect."
+msgstr "به‌روزرسانی نمودار دیوار آتش انجام نشد. صفحه را تازه کنید."
+
+msgid "Checks whether the home page was served over an encrypted connection."
+msgstr "بررسی می‌کند که صفحهٔ اصلی از طریق اتصال رمزنگاری‌شده بارگیری شده باشد."
+
+msgid "Looks for an HSTS lifetime of at least one year on HTTPS."
+msgstr "در HTTPS، به‌دنبال هدر HSTS با اعتبار دست‌کم یک سال می‌گردد."
+
+msgid "Looks for an enforced policy that restricts scripts."
+msgstr "بررسی می‌کند که سیاست اعمال‌شده اجرای اسکریپت‌ها را محدود کند."
+
+msgid "Framing protection"
+msgstr "محافظت در برابر نمایش در قاب"
+
+msgid "Checks CSP frame-ancestors or X-Frame-Options for restrictions on embedding."
+msgstr "محدودیت نمایش در سایت‌های دیگر را از روی دستور frame-ancestors یا هدر X-Frame-Options بررسی می‌کند."
+
+msgid "Looks for the nosniff directive to block MIME type guessing."
+msgstr "دستور nosniff را برای جلوگیری از حدس‌زدن نوع فایل بررسی می‌کند."
+
+msgid "Looks for a policy that limits what browsers share with other origins."
+msgstr "بررسی می‌کند که مرورگر چه مقدار از نشانی مبدأ را با سایت‌های دیگر به اشتراک می‌گذارد."
+
+msgid "Looks for a restriction on a sensitive browser feature, such as the camera or microphone."
+msgstr "محدودیت دسترسی به امکانات حساس مرورگر مانند دوربین یا میکروفون را بررسی می‌کند."
+
+msgid "Qsec grades the public home page from A+ to F using one anonymous HEAD response. Other pages and GET responses may send different headers."
+msgstr "کیوسِک با یک درخواست HEAD بدون ورود، به هدرهای صفحهٔ اصلی از A+ تا F درجه می‌دهد. هدرهای سایر صفحات یا درخواست‌های GET ممکن است متفاوت باشند."
+
+msgid "Check home page headers"
+msgstr "بررسی هدرهای صفحهٔ اصلی"
+
+msgid "Enable JavaScript to check the home page headers."
+msgstr "برای بررسی هدرهای صفحهٔ اصلی، جاوااسکریپت را فعال کنید."
+
+msgid "The home page must share the admin page’s protocol, host, and port."
+msgstr "پروتکل، میزبان و پورت صفحهٔ اصلی باید با پیشخوان یکسان باشد."
+
+msgid "The home page redirected. The check needs a direct response from the configured home address."
+msgstr "صفحهٔ اصلی به نشانی دیگری هدایت شد. برای بررسی، پاسخ مستقیم از نشانی ثبت‌شدهٔ صفحهٔ اصلی لازم است."
+
+msgid "The home page did not return a successful HTML response to the header check."
+msgstr "صفحهٔ اصلی به درخواست بررسی با یک پاسخ HTML موفق جواب نداد."
+
+msgid "Qsec could not read the home page headers. Try again in a moment."
+msgstr "کیوسِک نتوانست هدرهای صفحهٔ اصلی را بخواند. کمی بعد دوباره تلاش کنید."
+
+msgid "Header check complete. Grade %s."
+msgstr "بررسی هدرها کامل شد. درجهٔ %s."
+
+msgid "Pass"
+msgstr "موفق"
+
+msgid "Missing"
+msgstr "وجود ندارد"
+
+msgid "Report only"
+msgstr "فقط گزارش"
+
+msgid "Not applicable"
+msgstr "قابل اعمال نیست"
+
+msgid "Local header grade"
+msgstr "درجهٔ هدرهای پاسخ"
+
+msgid "%1$d of %2$d checks passed"
+msgstr "%1$d مورد از %2$d بررسی موفق"
+
+msgid "How Qsec grades headers"
+msgstr "روش درجه‌بندی هدرها"
+
+msgid "Each applicable check carries equal weight. A+ requires every check to pass on HTTPS. A, B, C and D start at 85%, 70%, 55% and 40%. E means at least one check passed and F means none passed."
+msgstr "همهٔ بررسی‌های قابل اعمال وزن یکسانی دارند. برای A+ باید همهٔ بررسی‌ها در HTTPS موفق باشند. حداقل امتیاز A، B، C و D به‌ترتیب ۸۵٪، ۷۰٪، ۵۵٪ و ۴۰٪ است. درجهٔ E یعنی دست‌کم یک بررسی موفق بوده و درجهٔ F یعنی هیچ بررسی‌ای موفق نبوده است."
+
+msgid "HSTS applies to HTTPS. Loopback HTTP also excludes the HTTPS check. The grade covers the checks above for this single response."
+msgstr "HSTS برای HTTPS بررسی می‌شود. در نشانی محلی روی HTTP، خود HTTPS هم از امتیازدهی کنار گذاشته می‌شود. این درجه فقط به بررسی‌های همین پاسخ مربوط است."
+
+msgid "Content Security Policy preview"
+msgstr "پیش‌نمایش سیاست امنیت محتوا"
