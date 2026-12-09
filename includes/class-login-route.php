@@ -39,8 +39,7 @@ final class Login_Route {
 				add_action( 'wp_loaded', static function () use ( $path, $native_path ): void {
 					if ( $path !== $native_path || ! self::allows_native_reset() ) {
 						nocache_headers();
-						// phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Use the WordPress core translation for this standard HTTP error.
-						wp_die( esc_html__( 'Not Found' ), '', array( 'response' => 404 ) );
+						wp_die( esc_html__( 'Not Found', 'qa3-site-security' ), '', array( 'response' => 404 ) );
 					}
 				}, 0 );
 			}
@@ -106,8 +105,8 @@ final class Login_Route {
 
 	public static function dispatch(): never {
 		// wp-login.php normally executes at file scope. Its helpers and Qsec read these shared variables.
-		global $action, $error, $interim_login, $login_link_separator;
-		require ABSPATH . 'wp-login.php';
+		global $action, $error, $interim_login, $login_link_separator, $user_login;
+		require_once ABSPATH . 'wp-login.php';
 		exit;
 	}
 
@@ -162,13 +161,13 @@ final class Login_Route {
 			if ( 'GET' !== self::request_method() || ! is_string( $_GET['key'] ?? null ) || ! is_string( $_GET['login'] ?? null ) ) {
 				return false;
 			}
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Preserve the values for validation by the native password reset API.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- valid_reset_key() validates the key and sanitizes the username before calling Core.
 			return self::valid_reset_key( wp_unslash( $_GET['key'] ), wp_unslash( $_GET['login'] ) );
 		}
 		if ( ! is_string( $_COOKIE[ 'wp-resetpass-' . COOKIEHASH ] ?? null ) ) {
 			return false;
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Split the native reset cookie before validating its exact contents.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Split the structured cookie before validating the two fields independently.
 		$cookie = wp_unslash( $_COOKIE[ 'wp-resetpass-' . COOKIEHASH ] );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		list( $login, $key ) = explode( ':', $cookie, 2 ) + array( 1 => '' );
@@ -176,7 +175,12 @@ final class Login_Route {
 	}
 
 	private static function valid_reset_key( string $key, string $login ): bool {
-		return '' !== $login && ctype_alnum( $key ) && ! is_wp_error( check_password_reset_key( $key, $login ) );
+		if ( ! ctype_alnum( $key ) ) {
+			return false;
+		}
+		$sanitized_login = sanitize_user( $login );
+		// Reject changes rather than allowing the original request to reach Core under a different username.
+		return '' !== $sanitized_login && $sanitized_login === $login && ! is_wp_error( check_password_reset_key( $key, $sanitized_login ) );
 	}
 
 	public static function save(): never {

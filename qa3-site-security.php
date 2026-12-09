@@ -3,7 +3,7 @@
  * Plugin Name: QA3 Site Security
  * Plugin URI: https://qsec.qa3.me
  * Description: Local security dashboard, file integrity, header preview and WordPress hardening.
- * Version: 1.5.1
+ * Version: 1.5.2
  * Requires at least: 6.6
  * Requires PHP: 8.3
  * Author: Behzad Qasemi (QA3)
@@ -33,7 +33,7 @@ if ( 'qa3-site-security/qa3-site-security.php' === plugin_basename( __FILE__ ) &
 	return;
 }
 
-const VERSION = '1.5.1';
+const VERSION = '1.5.2';
 const OPTION = 'qa3_wp_security_login';
 const PROJECT_URL = 'https://github.com/qa3me/qsec';
 

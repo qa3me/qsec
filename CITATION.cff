@@ -6,7 +6,7 @@ authors:
   - family-names: "Qasemi"
     given-names: "Behzad"
     orcid: "https://orcid.org/0009-0007-8832-1691"
-version: "1.5.1"
+version: "1.5.2"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24810016"

@@ -143,11 +143,15 @@ namespace {
 		check_query_monitor( ! SAVEQUERIES && ! isset( $GLOBALS['qm_filters']['log_query_custom_data'] ), 'the monitor respects a host setting that disables timings' );
 		exit( 0 );
 	}
-	check_query_monitor( SAVEQUERIES && isset( $GLOBALS['qm_nocache'] ), 'authorized homepage request enables database timing and disables caching' );
+	if ( 'ordinary' === $variant ) {
+		check_query_monitor( ! defined( 'SAVEQUERIES' ) && ! isset( $GLOBALS['qm_filters']['log_query_custom_data'] ) && ! isset( $GLOBALS['qm_saved'] ), 'capture never enables Core query logging when the host did not opt in' );
+		exit( 0 );
+	}
+	check_query_monitor( SAVEQUERIES && isset( $GLOBALS['qm_nocache'] ), 'authorized homepage capture uses existing database timing and disables caching' );
 	$record = $GLOBALS['qm_filters']['log_query_custom_data'];
 	$data = array( 'fixture' => 7 );
 	check_query_monitor( $data === $record( $data, "/* private-note */ SELECT 'private-value'", .06 ), 'monitor retains other instrumentation metadata unchanged' );
-	check_query_monitor( ( 'host-owned' === $variant ? array( 'pre-existing log' ) : array() ) === $GLOBALS['wpdb']->queries, 'monitor bounds only its own WordPress raw query log' );
+	check_query_monitor( array( 'pre-existing log' ) === $GLOBALS['wpdb']->queries, 'monitor preserves the existing WordPress query log' );
 	$record( array(), 'INSERT INTO private_table VALUES (123456789)', .012 );
 	$record( array(), 'NOT_AN_ALLOWED_KIND private-value', .009 );
 	$record( array(), 'UPDATE invalid-timing', NAN );
@@ -162,11 +166,5 @@ namespace {
 	check_query_monitor( 1 === $report['groups']['INSERT']['count'] && 1 === $report['groups']['other']['count'] && ! isset( $report['groups']['UPDATE'] ), 'write and unknown types are grouped and invalid time is ignored' );
 	$serialized = serialize( $report );
 	check_query_monitor( ! str_contains( $serialized, 'private' ) && ! str_contains( $serialized, '123456789' ) && ! str_contains( $serialized, 'local-session-opaque-value' ), 'saved report never contains raw SQL, literals, names or the session token' );
-	if ( 'host-owned' === $variant ) {
-		check_query_monitor( ! isset( $GLOBALS['qm_filters']['log_query_custom_data'] ), 'host-owned logging retains its normal lifecycle' );
-	} else {
-		$GLOBALS['wpdb']->queries[] = 'late shutdown query';
-		$GLOBALS['qm_filters']['log_query_custom_data']( array(), 'SELECT 1', .001 );
-		check_query_monitor( array() === $GLOBALS['wpdb']->queries && $report === $GLOBALS['qm_saved'][1], 'late shutdown queries keep the Qsec-owned log bounded without changing the stored report' );
-	}
+	check_query_monitor( ! isset( $GLOBALS['qm_filters']['log_query_custom_data'] ), 'host-owned logging retains its normal lifecycle' );
 }

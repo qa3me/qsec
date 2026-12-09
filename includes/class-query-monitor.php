@@ -13,7 +13,6 @@ final class Query_Monitor {
 	private const LIMIT = 5000;
 	private const SLOW = 0.05;
 	private static ?array $sample = null;
-	private static bool $owns_query_log = false;
 
 	public static function register(): void {
 		if ( ! in_recovery() ) {
@@ -23,7 +22,7 @@ final class Query_Monitor {
 
 	public static function begin(): void {
 		if ( null !== self::$sample || ! isset( $_GET[ self::CAPTURE ], $_GET[ self::NONCE ] ) || ! current_user_can( 'manage_options' ) ||
-			'GET' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || wp_doing_ajax() || ( defined( 'SAVEQUERIES' ) && ! SAVEQUERIES ) ) {
+			'GET' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || wp_doing_ajax() || ! defined( 'SAVEQUERIES' ) || ! SAVEQUERIES ) {
 			return;
 		}
 		$target = sanitize_key( wp_unslash( $_GET[ self::CAPTURE ] ) );
@@ -36,11 +35,6 @@ final class Query_Monitor {
 			return;
 		}
 
-		if ( ! defined( 'SAVEQUERIES' ) ) {
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- wpdb reads this core constant for native query timings in this request.
-			define( 'SAVEQUERIES', true );
-			self::$owns_query_log = true;
-		}
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Cache plugins recognise this request-scoped flag for private responses.
 			define( 'DONOTCACHEPAGE', true );
@@ -71,7 +65,6 @@ final class Query_Monitor {
 	}
 
 	public static function record( array $data, string $query, float $seconds ): array {
-		self::trim_database_log();
 		if ( null === self::$sample || ! is_finite( $seconds ) || $seconds < 0 ) {
 			return $data;
 		}
@@ -104,14 +97,6 @@ final class Query_Monitor {
 		};
 	}
 
-	private static function trim_database_log(): void {
-		global $wpdb;
-		// wpdb appends the current query after this filter. Keep at most one entry in logging enabled by Qsec.
-		if ( self::$owns_query_log && isset( $wpdb->queries ) ) {
-			$wpdb->queries = array();
-		}
-	}
-
 	private static function session_owner(): string {
 		$session = wp_get_session_token();
 		return '' === $session ? '' : hash_hmac( 'sha256', $session, wp_salt( 'nonce' ) );
@@ -120,15 +105,9 @@ final class Query_Monitor {
 	public static function finish(): void {
 		$report = self::$sample;
 		self::$sample = null;
-		try {
-			if ( null !== $report ) {
-				set_transient( self::REPORT, $report, 10 * MINUTE_IN_SECONDS );
-			}
-		} finally {
-			if ( ! self::$owns_query_log ) {
-				remove_filter( 'log_query_custom_data', array( self::class, 'record' ) );
-			}
-			self::trim_database_log();
+		remove_filter( 'log_query_custom_data', array( self::class, 'record' ) );
+		if ( null !== $report ) {
+			set_transient( self::REPORT, $report, 10 * MINUTE_IN_SECONDS );
 		}
 	}
 
@@ -137,7 +116,8 @@ final class Query_Monitor {
 			return;
 		}
 		$dashboard = admin_url( self::DASHBOARD );
-		$available = ! in_recovery() && ( ! defined( 'SAVEQUERIES' ) || SAVEQUERIES );
+		$recovery  = in_recovery();
+		$available = ! $recovery && defined( 'SAVEQUERIES' ) && SAVEQUERIES;
 		$report    = get_transient( self::REPORT );
 		?>
 		<section class="qa3-panel" id="qsec-query-monitor" aria-labelledby="qsec-query-monitor-heading">
@@ -152,6 +132,8 @@ final class Query_Monitor {
 				<?php if ( null !== self::$sample ) : ?>
 					<p role="status"><?php esc_html_e( 'Measuring this request. Refresh the report after the page finishes loading.', 'qa3-site-security' ); ?></p>
 				<?php endif; ?>
+			<?php elseif ( ! $recovery ) : ?>
+				<p><?php esc_html_e( 'Query timing requires SAVEQUERIES to be enabled in your WordPress configuration.', 'qa3-site-security' ); ?></p>
 			<?php else : ?>
 				<p><?php esc_html_e( 'Query timing is unavailable with the current site settings.', 'qa3-site-security' ); ?></p>
 			<?php endif; ?>

@@ -712,6 +712,12 @@ msgstr "به‌روزرسانی گزارش"
 msgid "Measuring this request. Refresh the report after the page finishes loading."
 msgstr "در حال اندازه‌گیری این درخواست. پس از بارگذاری صفحه، گزارش را به‌روزرسانی کنید."
 
+msgid "Not Found"
+msgstr "یافت نشد"
+
+msgid "Query timing requires SAVEQUERIES to be enabled in your WordPress configuration."
+msgstr "برای زمان‌سنجی کوئری‌ها، SAVEQUERIES باید در پیکربندی وردپرس فعال باشد."
+
 msgid "Query timing is unavailable with the current site settings."
 msgstr "زمان‌سنجی کوئری‌ها با تنظیمات فعلی سایت در دسترس نیست."
 

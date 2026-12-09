@@ -23,8 +23,14 @@ final class Firewall {
 		if ( ! isset( $_SERVER['REQUEST_URI'] ) || ! is_string( $_SERVER['REQUEST_URI'] ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- path() validates the encoded path before decoding it. Text sanitization would remove valid percent escapes.
-		$path = Firewall_Rules::path( $method, wp_unslash( $_SERVER['REQUEST_URI'] ) );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Isolate the encoded path before URL sanitization; query values are never inspected.
+		$request = wp_unslash( $_SERVER['REQUEST_URI'] );
+		$encoded_path = substr( $request, 0, strcspn( $request, '?', 0, 2049 ) );
+		$sanitized_path = esc_url_raw( $encoded_path, array( 'http', 'https' ) );
+		if ( $encoded_path !== $sanitized_path ) {
+			return;
+		}
+		$path = Firewall_Rules::path( $method, $sanitized_path );
 		if ( '' === $path ) {
 			return;
 		}

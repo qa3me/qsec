@@ -3,8 +3,8 @@ Contributors: qa3me
 Tags: security, firewall, login security, file integrity, csp
 Requires at least: 6.6
 Requires PHP: 8.3
-Tested up to: 7.1
-Stable tag: 1.5.1
+Tested up to: 7.2
+Stable tag: 1.5.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ QA3 gives site administrators a local dashboard for reviewing WordPress security
 * **Report-first firewall.** See a live seven-day chart of reported and blocked requests for the firewall rules. The firewall checks public GET and HEAD requests that reach WordPress. Choose report only, block and report, or off.
 * **Native login protection.** Enable a one-minute cooldown for repeated failed password attempts from the same source and login name. Turn on aggregate login reports separately. Choose a dark, light, or device-matched design, pick a local logo, and switch between English and Persian on the form. The optional QA3 credit is off by default, and animations follow the device's reduced-motion preference.
 * **Custom login address.** Verify a new login address in your browser before activating it. Activation retires the original sign-in address and the previous custom address. Valid password-reset emails and WordPress recovery continue to work.
-* **Database query monitor.** Measure a single visit to the homepage or the Qsec dashboard. Review query counts, total database time, and slow queries by type.
+* **Database query monitor.** Measure a single visit to the homepage or the Qsec dashboard when WordPress query timing (`SAVEQUERIES`) is already enabled by the site administrator. Review query counts, total database time, and slow queries by type.
 * **Security headers.** Check the public home page on demand and see a local grade from A+ to F. Opt in to selected headers for public HTML responses handled by WordPress. Existing PHP headers are preserved. Try Content Security Policy in report-only mode on an individual page.
 * **Local file inspection.** Inspect uploads, plugins, and themes for suspicious indicators or matches against hashes you provide. Compare WordPress core files in resumable batches against an imported checksum reference.
 * **Configuration review.** Review cached update information, public registration settings, and selected hardening controls. Download an aggregate JSON summary. If the separate [Two-Factor plugin](https://wordpress.org/plugins/two-factor/) is installed, Qsec can also show administrator enrollment totals.
@@ -76,6 +76,11 @@ Clear the login slug in **Settings > Qsec > Login address**. A custom address be
 5. The Persian security dashboard with right-to-left layout and Jalali dates.
 
 == Changelog ==
+
+= 1.5.2 =
+* Use a single load of the native login page and translate the retired route response with the plugin text domain.
+* Validate password reset parameters and sanitize firewall request paths before inspection.
+* Respect the site's existing query timing configuration and preserve the WordPress query log.
 
 = 1.5.1 =
 * Corrected the English login wordmark and matched its typography to the footer credit.
